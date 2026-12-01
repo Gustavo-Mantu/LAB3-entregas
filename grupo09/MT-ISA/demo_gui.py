@@ -105,13 +105,113 @@ class ZoomControls(ttk.Frame):
         self.on_change(self.value)
 
 
+class InstructionDetail(tk.Toplevel):
+    def __init__(self, root):
+        super().__init__(root, bg=BG)
+        self.title("Detalle de instrucciones")
+        self.transient(root)
+        self.geometry("800x520")
+        self.minsize(560, 400)
+
+        body = ttk.Frame(self, padding=16)
+        body.pack(fill="both", expand=True)
+        self.total_font = font.nametofont("TkDefaultFont", root=self).copy()
+        self.total_font.configure(size=29, weight="bold")
+        self.origin_font = self.total_font.copy()
+        self.origin_font.configure(size=16)
+        ttk.Label(body, text="Total de instrucciones", style="Muted.TLabel").pack(anchor="w")
+        self.total = tk.StringVar(self, "0")
+        ttk.Label(body, textvariable=self.total, font=self.total_font, style="DetailTotal.TLabel").pack(anchor="w")
+        self.mode = tk.StringVar(self)
+        ttk.Label(body, textvariable=self.mode, style="Muted.TLabel").pack(anchor="w", pady=(0, 12))
+
+        origins = ttk.Frame(body)
+        origins.pack(fill="x", pady=(0, 12))
+        self.origins = []
+        for column, title in enumerate(("Programa sin TRAP", "Llamadas TRAP", "Dentro de rutinas")):
+            origins.columnconfigure(column, weight=1, uniform="origins")
+            card = ttk.Frame(origins, style="Panel.TFrame", padding=(8, 5))
+            card.grid(row=0, column=column, sticky="ew", padx=(0, 4 if column < 2 else 0))
+            ttk.Label(card, text=title, style="PanelMuted.TLabel").pack(anchor="w")
+            value = tk.StringVar(self, "0")
+            ttk.Label(card, textvariable=value, font=self.origin_font, style="Panel.TLabel").pack(anchor="w")
+            self.origins.append(value)
+
+        tables = ttk.Frame(body)
+        tables.pack(fill="both", expand=True)
+        tables.rowconfigure(0, weight=1)
+        tables.columnconfigure(0, weight=1)
+        tables.columnconfigure(1, weight=2)
+        self.families = self._table(tables, 0, "Familias ejecutadas", (("Familia", 140), ("Cantidad", 80)))
+        self.services = self._table(
+            tables, 1, "Servicios TRAP", (("Servicio", 96), ("Llamadas", 75), ("Instr. internas", 115))
+        )
+
+    @staticmethod
+    def _table(parent, column, title, columns):
+        frame = ttk.Frame(parent, padding=8, style="Panel.TFrame")
+        frame.grid(row=0, column=column, sticky="nsew", padx=(0, 6 if column == 0 else 0))
+        frame.columnconfigure(0, weight=1)
+        frame.rowconfigure(1, weight=1)
+        ttk.Label(frame, text=title, style="Section.TLabel").grid(row=0, column=0, sticky="w", pady=(0, 4))
+        tree = ttk.Treeview(frame, columns=tuple(name for name, _ in columns), show="headings", height=6)
+        tree.grid(row=1, column=0, sticky="nsew")
+        vertical = ttk.Scrollbar(frame, orient="vertical", command=tree.yview)
+        vertical.grid(row=1, column=1, sticky="ns")
+        tree.configure(yscrollcommand=vertical.set)
+        for position, (name, width) in enumerate(columns):
+            anchor = "w" if position == 0 else "e"
+            tree.heading(name, text=name, anchor=anchor)
+            tree.column(name, anchor=anchor, width=width, minwidth=60)
+        return tree
+
+    @staticmethod
+    def _update_table(tree, values):
+        existing = tree.get_children()
+        for index, row in enumerate(values):
+            if index < len(existing):
+                tree.item(existing[index], values=row)
+            else:
+                tree.insert("", "end", values=row)
+        if len(existing) > len(values):
+            tree.delete(*existing[len(values):])
+
+    def refresh(self, machine):
+        self.total.set(format_count(machine.steps))
+        mode = "activado" if machine.count_os else "desactivado"
+        self.mode.set(f"Conteo interno de rutinas TRAP {mode}")
+        calls = sum(machine.trap_counts.values())
+        counts = (machine.steps - calls - machine.os_steps, calls, machine.os_steps)
+        for value, count in zip(self.origins, counts):
+            value.set(format_count(count))
+
+        families = [(name, format_count(count)) for name, count in machine.instruction_family_counts().items() if count]
+        os_counts = machine.os_instruction_counts_by_trap()
+        services = [
+            (self._trap_label(machine, vector), format_count(calls), format_count(os_counts.get(vector, 0)))
+            for vector, calls in sorted(machine.trap_counts.items())
+        ]
+        self._update_table(self.families, families)
+        self._update_table(self.services, services)
+
+    @staticmethod
+    def _trap_label(machine, vector):
+        word = (0xF000 if machine.legacy else 0x7800) | vector
+        name = instruction_mnemonic(word, target=machine.target)
+        address = f"x{vector:02X}"
+        return f"{address} {name}" if name and name != "TRAP" else address
+
+
 class SimulatorDemo:
     def __init__(
-        self, root, image_path=None, *, target="lab3c-v2", max_steps=10_000_000, input_data=""
+        self, root, image_path=None, *, target="lab3c-v2", max_steps=10_000_000,
+        input_data="", count_os=False,
     ):
         self.root = root
         self.max_steps = max_steps
         self.input_data = input_data
+        self.count_os = tk.BooleanVar(root, count_os)
+        self.instruction_detail = None
         self.machine = None
         self.image = None
         self.image_name = ""
@@ -152,6 +252,8 @@ class SimulatorDemo:
         style.configure("Panel.TLabel", background=PANEL, foreground=TEXT)
         style.configure("PanelMuted.TLabel", background=PANEL, foreground=MUTED)
         style.configure("Metric.TLabel", background=PANEL, foreground=TEXT)
+        style.configure("PrimaryMetric.TLabel", background=PANEL, foreground=ACCENT)
+        style.configure("DetailTotal.TLabel", foreground=ACCENT)
         style.configure("Section.TLabel", background=PANEL, foreground=TEXT, font=("TkDefaultFont", 12, "bold"))
         style.configure("Preview.TLabel", background=PANEL, foreground=ACCENT, font=self.register_font)
         style.configure("TButton", background=PANEL, bordercolor=BORDER, padding=(10, 6))
@@ -160,6 +262,8 @@ class SimulatorDemo:
         style.map("Run.TButton", background=[("disabled", PANEL), ("active", "#A5F3D1")])
         style.configure("TCheckbutton", background=PANEL, foreground=TEXT)
         style.map("TCheckbutton", background=[("active", PANEL)])
+        style.configure("Metrics.TCheckbutton", background=BG)
+        style.map("Metrics.TCheckbutton", background=[("active", BG)])
         style.configure("TEntry", fieldbackground=FIELD, foreground=TEXT, bordercolor=BORDER)
         style.configure("TCombobox", fieldbackground=FIELD, foreground=TEXT, bordercolor=BORDER)
         style.map("TCombobox", fieldbackground=[("readonly", FIELD)])
@@ -226,17 +330,27 @@ class SimulatorDemo:
         section = ttk.Frame(content)
         section.grid(row=2, column=0, sticky="ew", pady=(0, 10))
 
-        self.metric_zoom = ZoomControls(section, self._resize_metrics, initial=200, caption="Tamaño de métricas")
-        self.metric_zoom.pack(anchor="e", pady=(0, 4))
+        controls = ttk.Frame(section)
+        controls.pack(fill="x", pady=(0, 4))
+        self.count_os_button = ttk.Checkbutton(
+            controls, text="Contar rutinas TRAP (reinicia)", variable=self.count_os,
+            command=self._change_os_count, style="Metrics.TCheckbutton",
+        )
+        self.count_os_button.pack(side="left")
+        self.detail_button = ttk.Button(controls, text="Detalle de instrucciones", command=self.open_instruction_detail)
+        self.detail_button.pack(side="left", padx=(8, 0))
+        self.metric_zoom = ZoomControls(controls, self._resize_metrics, initial=200, caption="Tamaño de métricas")
+        self.metric_zoom.pack(side="right")
 
         self.metric_title_font = font.nametofont("TkDefaultFont", root=self.root).copy()
         self.metric_value_font = self.metric_title_font.copy()
-        self.metric_value_font.configure(weight="bold")
+        self.metric_total_font = self.metric_title_font.copy()
+        self.metric_total_font.configure(weight="bold")
 
         self.metrics_panel = ttk.Frame(section)
         self.metrics_panel.pack(fill="x")
         titles = (
-            ("instructions", "Instrucciones ejecutadas"),
+            ("instructions", "Total de instrucciones"),
             ("image", "Programa cargado [bytes]"),
             ("memory", "Datos distintos [bytes]"),
             ("traffic", "Tráfico de datos [bytes]"),
@@ -249,10 +363,17 @@ class SimulatorDemo:
             self.metrics_panel.columnconfigure(column, weight=1, uniform="metrics")
             card = ttk.Frame(self.metrics_panel, style="Panel.TFrame")
             card.grid(row=0, column=column, sticky="nsew", padx=(0, 4 if column < len(titles) - 1 else 0))
-            label = ttk.Label(card, text=title, style="PanelMuted.TLabel", font=self.metric_title_font)
+            primary = key == "instructions"
+            title_style = "PrimaryMetric.TLabel" if primary else "PanelMuted.TLabel"
+            label = ttk.Label(card, text=title, style=title_style, font=self.metric_title_font)
             label.pack(anchor="w")
             value = tk.StringVar(self.root, "-")
-            ttk.Label(card, textvariable=value, style="Metric.TLabel", font=self.metric_value_font).pack(side="bottom", anchor="w")
+            ttk.Label(
+                card, textvariable=value, style="PrimaryMetric.TLabel" if primary else "Metric.TLabel",
+                font=self.metric_total_font if primary else self.metric_value_font,
+            ).pack(
+                side="bottom", anchor="w"
+            )
             self.metric_cards.append((card, label))
             self.metrics[key] = value
 
@@ -262,6 +383,7 @@ class SimulatorDemo:
     def _resize_metrics(self, zoom):
         self.metric_title_font.configure(size=round(11 * zoom / 100))
         self.metric_value_font.configure(size=round(16 * zoom / 100))
+        self.metric_total_font.configure(size=self.metric_value_font.cget("size"))
         self.metric_padding = round(10 * zoom / 100)
         for card, _ in self.metric_cards:
             card.configure(padding=(self.metric_padding, round(5 * zoom / 100)))
@@ -317,6 +439,12 @@ class SimulatorDemo:
             preview = ttk.Label(state, textvariable=value, style="Preview.TLabel")
             preview.grid(row=row, column=0, columnspan=3, sticky="ew", pady=(4, 0))
             preview.bind("<Configure>", lambda event: event.widget.configure(wraplength=event.width))
+
+        self.os_split = tk.StringVar(self.root)
+        self.os_detail = ttk.Label(state, textvariable=self.os_split, style="Preview.TLabel")
+        self.os_detail.grid(row=3, column=0, columnspan=3, sticky="ew", pady=(4, 0))
+        self.os_detail.grid_remove()
+        self.os_detail.bind("<Configure>", lambda event: event.widget.configure(wraplength=event.width))
 
     def _build_inspector(self, panel):
         self._build_state(panel)
@@ -449,7 +577,10 @@ class SimulatorDemo:
         self.console.configure(yscrollcommand=scrollbar.set)
 
     def _load(self, image, target, name, *, benchmark=False):
-        candidate = Machine(image, target=target, input_data=self.input_data)
+        candidate = Machine(
+            image, target=target, input_data=self.input_data, count_os=self.count_os.get(),
+            track_instruction_families=True,
+        )
         self.pause()
         self.image, self.image_name = image, name
         self.benchmark_loaded = benchmark
@@ -499,6 +630,26 @@ class SimulatorDemo:
     def reset(self):
         if self.machine is not None:
             self._load(self.image, self.machine.target, self.image_name, benchmark=self.benchmark_loaded)
+
+    def open_instruction_detail(self):
+        if self.machine is None:
+            return
+        if self.instruction_detail is None or not self.instruction_detail.winfo_exists():
+            self.instruction_detail = InstructionDetail(self.root)
+        self.instruction_detail.refresh(self.machine)
+        self.instruction_detail.lift()
+
+    def _change_os_count(self):
+        if self.machine is None:
+            return
+        if self.running:
+            self.count_os.set(self.machine.count_os)
+            return
+        try:
+            self.reset()
+        except MachineError as error:
+            self.count_os.set(self.machine.count_os)
+            messagebox.showerror("No se pudo cambiar el conteo", str(error), parent=self.root)
 
     def play(self):
         if self.machine is None or self.machine.halted or self.running or self.fault:
@@ -601,6 +752,8 @@ class SimulatorDemo:
         self.step_button.configure(state="normal" if enabled and not self.running else "disabled")
         self.pause_button.configure(state="normal" if self.running else "disabled")
         self.reset_button.configure(state="normal" if machine is not None else "disabled")
+        self.count_os_button.state(["disabled"] if self.running else ["!disabled"])
+        self.detail_button.state(["disabled"] if machine is None else ["!disabled"])
         if machine is None:
             self.status.set("Abrí un binario o cargá el benchmark optimizado.")
             return
@@ -615,9 +768,19 @@ class SimulatorDemo:
             self.register_values[index].set(f"R{index}  x{value:04X}")
 
         self.metrics["instructions"].set(format_count(machine.steps))
+        if machine.count_os:
+            os_steps = machine.os_steps
+            program = format_count(machine.steps - os_steps)
+            self.os_split.set(f"Programa {program} · SO {format_count(os_steps)}")
+            if not self.os_detail.winfo_manager():
+                self.os_detail.grid()
+        elif self.os_detail.winfo_manager():
+            self.os_detail.grid_remove()
         self.metrics["image"].set(format_count(machine.image_bytes))
         self.metrics["memory"].set(format_count(len(machine.read_bytes | machine.written_bytes)))
         self.metrics["traffic"].set(format_count(machine.data_bytes_read + machine.data_bytes_written))
+        if self.instruction_detail is not None and self.instruction_detail.winfo_exists():
+            self.instruction_detail.refresh(machine)
         self._refresh_memory()
 
         output = machine.output
@@ -653,6 +816,7 @@ def main():
     parser.add_argument("--target", choices=TARGETS)
     parser.add_argument("--input-file", type=Path, help="Entrada para GETC e IN.")
     parser.add_argument("--max-steps", type=int, default=10_000_000)
+    parser.add_argument("--count-os", action="store_true", help="Incluye las instrucciones internas de TRAP.")
     args = parser.parse_args()
     if args.max_steps < 1:
         parser.error("--max-steps tiene que ser mayor que cero")
@@ -662,7 +826,10 @@ def main():
     except (OSError, tk.TclError) as error:
         parser.exit(1, f"No se pudo abrir la interfaz: {error}\n")
     target = args.target or ("lab3c" if args.image else "lab3c-v2")
-    SimulatorDemo(root, args.image, target=target, max_steps=args.max_steps, input_data=input_data)
+    SimulatorDemo(
+        root, args.image, target=target, max_steps=args.max_steps,
+        input_data=input_data, count_os=args.count_os,
+    )
     root.mainloop()
 
 

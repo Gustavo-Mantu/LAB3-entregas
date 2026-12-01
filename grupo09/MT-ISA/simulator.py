@@ -5,13 +5,44 @@ from collections import Counter
 import json
 from pathlib import Path
 import sys
+from typing import NamedTuple
+
+from console_os import CONSOLE_ORIGIN, DDR, KBDR, MCR, console_rom
 
 
 TARGETS = ("lc3", "lab3c", "lab3c-v2")
 
+_LDRX_MASK, _LDRX_WORD = 0xFE00, 0x2200
+_STR_POST_MASK, _STR_POST_WORD = 0xFE07, 0x4201
+
+_ARITHMETIC, _LOGIC, _LOAD, _STORE, _ADDRESS, _CONTROL, _TRAP, _RESERVED = _FAMILY_NAMES = (
+    "Aritmética", "Lógica y bits", "Lecturas de memoria", "Escrituras de memoria",
+    "Cálculo de direcciones", "Control de flujo", "Llamadas TRAP", "Reservadas",
+)
+_LC3_OPCODE_FAMILIES = (
+    _CONTROL, _ARITHMETIC, _LOAD, _STORE, _CONTROL, _LOGIC, _LOAD, _STORE,
+    _CONTROL, _LOGIC, _LOAD, _STORE, _CONTROL, _RESERVED, _ADDRESS, _TRAP,
+)
+_LAB_OPCODE_FAMILIES = _LC3_OPCODE_FAMILIES + (
+    _LOGIC, _LOGIC, _LOGIC, _LOGIC, _ARITHMETIC, _ARITHMETIC, _LOAD, _LOAD,
+    _STORE, _STORE, _LOGIC, _RESERVED, _LOAD, _STORE, _ADDRESS, _CONTROL,
+)
+_ALU_FAMILIES = {
+    13: (_ARITHMETIC, _LOGIC, _ARITHMETIC, _LOGIC),
+    27: (_ARITHMETIC, _ARITHMETIC, _LOGIC, _RESERVED),
+}
+
 
 class MachineError(RuntimeError):
     pass
+
+
+class _ConsoleFrame(NamedTuple):
+    vector: int
+    return_pc: int
+    cc: int
+    carry: int
+    r0: int
 
 
 def signed(value, width):
@@ -19,8 +50,25 @@ def signed(value, width):
     return (value ^ sign) - sign
 
 
+def _instruction_family(word, target):
+    if target == "lc3":
+        return _LC3_OPCODE_FAMILIES[word >> 12]
+    if target == "lab3c-v2":
+        if word & _LDRX_MASK == _LDRX_WORD:
+            return _LOAD
+        if word & _STR_POST_MASK == _STR_POST_WORD:
+            return _STORE
+    opcode = word >> 11
+    if opcode in _ALU_FAMILIES:
+        return _ALU_FAMILIES[opcode][word & 3]
+    return _LAB_OPCODE_FAMILIES[opcode]
+
+
 class Machine:
-    def __init__(self, image, *, target="lab3c", input_data="", interactive=False):
+    def __init__(
+        self, image, *, target="lab3c", input_data="", interactive=False, count_os=False,
+        track_instruction_families=False,
+    ):
         if target not in TARGETS:
             raise ValueError(f"ISA desconocida: {target}")
         self.target = target
@@ -46,6 +94,7 @@ class Machine:
         self.steps = 0
         self.pc_counts = Counter()
         self.opcode_counts = Counter()
+        self._instruction_words = Counter() if track_instruction_families else None
         self.trap_counts = Counter()
         self.extension_counts = Counter()
         self.read_bytes = set()
@@ -57,13 +106,52 @@ class Machine:
         self._input = iter(input_data)
         self.interactive = interactive
         self.on_step = None
+        self.count_os = count_os
+        self._console_frame = None
+        self._console_echo = None
+        self._console_vectors = {}
+        self._os_steps_by_trap = Counter()
+        if count_os:
+            self._install_console(start, end)
+
+    def _install_console(self, image_start, image_end):
+        code, self._console_vectors = console_rom(self.target)
+        reserved = [(CONSOLE_ORIGIN, len(code))]
+        reserved.extend((vector * self.stride, 2) for vector in self._console_vectors)
+        reserved.extend((port, 2) for port in (KBDR, DDR, MCR))
+        for address, size in reserved:
+            index = self._word_index(address)
+            if image_start < index + size and index < image_end:
+                raise MachineError(f"La imagen se superpone con la consola de --count-os en x{address:04X}.")
+
+        index = self._word_index(CONSOLE_ORIGIN)
+        self.memory[index:index + len(code)] = code
+        for vector, handler in self._console_vectors.items():
+            index = self._word_index(vector * self.stride)
+            self.memory[index:index + 2] = handler.to_bytes(2, "big")
 
     @property
     def output(self):
         return "".join(self._output)
 
+    @property
+    def os_steps(self):
+        return sum(self._os_steps_by_trap.values())
+
+    def os_instruction_counts_by_trap(self):
+        return dict(self._os_steps_by_trap)
+
+    def instruction_family_counts(self):
+        """Summarize the words actually fetched when instruction tracking is enabled."""
+        if self._instruction_words is None:
+            return {}
+        counts = dict.fromkeys(_FAMILY_NAMES, 0)
+        for word, count in self._instruction_words.items():
+            counts[_instruction_family(word, self.target)] += count
+        return counts
+
     def metrics(self):
-        return {
+        metrics = {
             "instructions": self.steps,
             "image_bytes": self.image_bytes,
             "fetched_unique_bytes": len(self.fetched_bytes),
@@ -76,6 +164,13 @@ class Machine:
             "extension_counts": dict(self.extension_counts),
             "traps": {f"x{k:02X}": v for k, v in self.trap_counts.items()},
         }
+        if self.count_os:
+            metrics.update(
+                program_instructions=self.steps - self.os_steps,
+                os_instructions=self.os_steps,
+                os_instructions_by_trap={f"x{k:02X}": v for k, v in self._os_steps_by_trap.items()},
+            )
+        return metrics
 
     def _word_index(self, address):
         address &= 0xFFFF
@@ -90,12 +185,26 @@ class Machine:
         if track:
             self.read_bytes.update((index, index + 1))
             self.data_bytes_read += 2
+            if self._console_frame is not None and (address & 0xFFFF) == KBDR:
+                char = self._get_input()
+                if self._console_frame.vector == 0x23:
+                    self._console_echo = char
+                return ord(char) & 0xFFFF
         return (self.memory[index] << 8) | self.memory[index + 1]
 
     def _store_word(self, address, value):
         index = self._word_index(address)
         self.written_bytes.update((index, index + 1))
         self.data_bytes_written += 2
+        if self._console_frame is not None:
+            port = address & 0xFFFF
+            if port == DDR:
+                self._write_output(self._console_echo or chr(value & 0xFF))
+                self._console_echo = None
+                return
+            if port == MCR:
+                self.halted = (value & 0x8000) == 0
+                return
         self.memory[index] = (value >> 8) & 0xFF
         self.memory[index + 1] = value & 0xFF
 
@@ -149,7 +258,12 @@ class Machine:
     def _trap(self, vector):
         self.trap_counts[vector] += 1
         self.registers[7] = self.pc
-        if vector in (0x20, 0x23):
+        if vector in self._console_vectors:
+            handler = self._trap_handler(vector)
+            if handler == self._console_vectors[vector]:
+                self._console_frame = _ConsoleFrame(vector, self.pc, self.cc, self.carry, self.registers[0])
+            self._jump(handler)
+        elif vector in (0x20, 0x23):
             if vector == 0x23:
                 self._write_output("Enter a character: ")
             char = self._get_input()
@@ -176,10 +290,24 @@ class Machine:
         elif vector == 0x25:
             self.halted = True
         else:
-            handler = self.read_word(vector * self.stride, track=True)
-            if handler == 0:
-                raise MachineError(f"TRAP x{vector:02X} sin manejador")
-            self._jump(handler)
+            self._jump(self._trap_handler(vector))
+
+    def _trap_handler(self, vector):
+        handler = self.read_word(vector * self.stride, track=True)
+        if handler == 0:
+            raise MachineError(f"TRAP x{vector:02X} sin manejador")
+        return handler
+
+    def _finish_console(self, frame):
+        self.pc = frame.return_pc
+        self.carry = frame.carry
+        self.cc = frame.cc
+        if frame.vector in (0x20, 0x23):
+            self._set_cc(self.registers[0])
+        elif self.halted:
+            self.registers[0] = frame.r0
+        self._console_frame = None
+        self._console_echo = None
 
     def _shift(self, value, count, kind, width):
         if count == 0:
@@ -237,14 +365,14 @@ class Machine:
     def _execute(self, instruction, opcode):
         regs = self.registers
         if self.target == "lab3c-v2":
-            if instruction & 0xFE00 == 0x2200:
+            if instruction & _LDRX_MASK == _LDRX_WORD:
                 dest = (instruction >> 6) & 7
                 base = regs[(instruction >> 3) & 7]
                 index = regs[instruction & 7]
                 self._set(dest, self.read_word(base + 2 * index, track=True))
                 self.extension_counts["LDRX"] += 1
                 return
-            if instruction & 0xFE07 == 0x4201:
+            if instruction & _STR_POST_MASK == _STR_POST_WORD:
                 source = (instruction >> 6) & 7
                 base = (instruction >> 3) & 7
                 address = regs[base]
@@ -342,6 +470,7 @@ class Machine:
 
     def step(self):
         pc = self.pc
+        console = self._console_frame
         try:
             index = self._word_index(pc)
             instruction = (self.memory[index] << 8) | self.memory[index + 1]
@@ -352,8 +481,14 @@ class Machine:
             self.steps += 1
             self.pc_counts[pc] += 1
             self.opcode_counts[opcode] += 1
+            if self._instruction_words is not None:
+                self._instruction_words[instruction] += 1
             self.fetched_bytes.update((index, index + 1))
+            if console is not None:
+                self._os_steps_by_trap[console.vector] += 1
             self._execute(instruction, opcode)
+            if console is not None and (self.halted or self.pc == console.return_pc):
+                self._finish_console(console)
         except MachineError as error:
             raise MachineError(f"PC x{pc:04X}: {error}") from error
 
@@ -365,8 +500,8 @@ class Machine:
         return self
 
 
-def run(image, *, target="lab3c", input_data="", max_steps=10_000_000, on_step=None):
-    machine = Machine(image, target=target, input_data=input_data)
+def run(image, *, target="lab3c", input_data="", max_steps=10_000_000, on_step=None, count_os=False):
+    machine = Machine(image, target=target, input_data=input_data, count_os=count_os)
     machine.on_step = on_step
     return machine.execute(max_steps)
 
@@ -377,6 +512,7 @@ def main():
     parser.add_argument("--target", choices=TARGETS, default="lab3c")
     parser.add_argument("--input-file", type=Path)
     parser.add_argument("--interactive", action="store_true")
+    parser.add_argument("--count-os", action="store_true", help="Ejecuta y cuenta las rutinas de consola de TRAP.")
     parser.add_argument("--max-steps", type=int, default=10_000_000)
     parser.add_argument("--metrics", type=Path, help="Escribe las métricas JSON en un archivo")
     options = parser.parse_args()
@@ -386,6 +522,7 @@ def main():
             target=options.target,
             input_data=options.input_file.read_text() if options.input_file else "",
             interactive=options.interactive,
+            count_os=options.count_os,
         ).execute(options.max_steps)
         if not options.interactive:
             print(machine.output, end="")
