@@ -1,0 +1,42 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Entornos virtuales
+venv/
+.venv/
+env/
+
+# Archivos de configuración y secretos
+.env
+.env.*
+
+# Herramientas y caché
+.pytest_cache/
+.mypy_cache/
+.coverage
+
+# Archivos auxiliares de recuperación
+*.zip
+lab3c_sync/
+test_assembler_recovery/
+# Binarios generados por el assembler
+*.bin
+# Excepción: los binarios de los siete programas de demostración se versionan
+# (la IDE los protege y test_ide_build / test_ide_run los comparan).
+!/01_aritmetica_logica.bin
+!/02_desplazamientos.bin
+!/03_comparaciones_saltos.bin
+!/04_memoria.bin
+!/05_subrutinas.bin
+!/06_booth.bin
+!/insertion_sort.bin
+
+# Respaldos locales de programas
+*.asm.save
+*.asm.orig
+
+# Consigna original (referencia local)
+Lab3 2026_c.pdf

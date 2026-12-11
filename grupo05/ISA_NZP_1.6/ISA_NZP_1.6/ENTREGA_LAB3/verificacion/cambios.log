@@ -1,0 +1,344 @@
+g18_booth.asm:46
+   - ADD  R6, R6, #-7        ; reservar marco en la pila
+   + ADD  R6, R6, #-14        ; reservar marco en la pila
+   # marco de pila de 7 palabras = 14 bytes
+g18_booth.asm:145
+   - ADD  R6, R6, #7         ; R6 vuelve a su valor de entrada
+   + ADD  R6, R6, #14         ; R6 vuelve a su valor de entrada
+g23_modulo_sqrt_nr.asm:33
+   - ADD R6, R6, #-4     ; apila R1-R4 (la pila crece hacia abajo)
+   + ADD R6, R6, #-8     ; apila R1-R4 (la pila crece hacia abajo)
+   # apila 4 palabras = 8 bytes
+g23_modulo_sqrt_nr.asm:99
+   - ADD R6, R6, #4      ; R6 vuelve a su valor de entrada
+   + ADD R6, R6, #8      ; R6 vuelve a su valor de entrada
+g5_Mul_Sucesiva_POW.asm:27
+   - Mul_Sucesiva_POW ADD R6, R6, #-4         ; apilar R1, R2, R3 y R7
+   + Mul_Sucesiva_POW ADD R6, R6, #-8         ; apilar R1, R2, R3 y R7
+g5_Mul_Sucesiva_POW.asm:60
+   - ADD R6, R6, #4          ; R6 vuelve a su valor de entrada
+   + ADD R6, R6, #8          ; R6 vuelve a su valor de entrada
+g5_Mul_Sucesiva_POW.asm:88
+   - MULT            ADD R6, R6, #-5         ; apilar R1..R5
+   + MULT            ADD R6, R6, #-10         ; apilar R1..R5
+g5_Mul_Sucesiva_POW.asm:180
+   - ADD R6, R6, #5          ; R6 vuelve a su valor de entrada
+   + ADD R6, R6, #10          ; R6 vuelve a su valor de entrada
+g22_Tabla_SIN_y_COS.asm:11
+   - ADD  R6, R6, #-1
+   + ADD  R6, R6, #-2
+   # push de 1 palabra = 2 bytes
+g22_Tabla_SIN_y_COS.asm:19
+   - ADD  R6, R6, #-1
+   + ADD  R6, R6, #-2
+   # push de 1 palabra = 2 bytes
+g22_Tabla_SIN_y_COS.asm:21
+   - ADD  R6, R6, #-1
+   + ADD  R6, R6, #-2
+   # push de 1 palabra = 2 bytes
+g22_Tabla_SIN_y_COS.asm:43
+   - ADD  R6, R6, #-1
+   + ADD  R6, R6, #-2
+   # push de 1 palabra = 2 bytes
+g22_Tabla_SIN_y_COS.asm:45
+   - ADD  R6, R6, #-1
+   + ADD  R6, R6, #-2
+   # push de 1 palabra = 2 bytes
+g22_Tabla_SIN_y_COS.asm:47
+   - ADD  R6, R6, #-1
+   + ADD  R6, R6, #-2
+   # push de 1 palabra = 2 bytes
+g22_Tabla_SIN_y_COS.asm:49
+   - ADD  R6, R6, #-1
+   + ADD  R6, R6, #-2
+   # push de 1 palabra = 2 bytes
+g22_Tabla_SIN_y_COS.asm:51
+   - ADD  R6, R6, #-1
+   + ADD  R6, R6, #-2
+   # push de 1 palabra = 2 bytes
+g22_Tabla_SIN_y_COS.asm:53
+   - ADD  R6, R6, #-1
+   + ADD  R6, R6, #-2
+   # push de 1 palabra = 2 bytes
+g22_Tabla_SIN_y_COS.asm:197
+   - ADD  R6, R6, #-1
+   + ADD  R6, R6, #-2
+   # push de 1 palabra = 2 bytes
+g22_Tabla_SIN_y_COS.asm:199
+   - ADD  R6, R6, #-1
+   + ADD  R6, R6, #-2
+   # push de 1 palabra = 2 bytes
+g22_Tabla_SIN_y_COS.asm:201
+   - ADD  R6, R6, #-1
+   + ADD  R6, R6, #-2
+   # push de 1 palabra = 2 bytes
+g22_Tabla_SIN_y_COS.asm:203
+   - ADD  R6, R6, #-1
+   + ADD  R6, R6, #-2
+   # push de 1 palabra = 2 bytes
+g22_Tabla_SIN_y_COS.asm:205
+   - ADD  R6, R6, #-1
+   + ADD  R6, R6, #-2
+   # push de 1 palabra = 2 bytes
+g22_Tabla_SIN_y_COS.asm:207
+   - ADD  R6, R6, #-1
+   + ADD  R6, R6, #-2
+   # push de 1 palabra = 2 bytes
+g22_Tabla_SIN_y_COS.asm:15
+   - ADD  R6, R6, #1
+   + ADD  R6, R6, #2
+   # pop de 1 palabra = 2 bytes
+g22_Tabla_SIN_y_COS.asm:27
+   - ADD  R6, R6, #1
+   + ADD  R6, R6, #2
+   # pop de 1 palabra = 2 bytes
+g22_Tabla_SIN_y_COS.asm:29
+   - ADD  R6, R6, #1
+   + ADD  R6, R6, #2
+   # pop de 1 palabra = 2 bytes
+g22_Tabla_SIN_y_COS.asm:176
+   - ADD  R6, R6, #1
+   + ADD  R6, R6, #2
+   # pop de 1 palabra = 2 bytes
+g22_Tabla_SIN_y_COS.asm:178
+   - ADD  R6, R6, #1
+   + ADD  R6, R6, #2
+   # pop de 1 palabra = 2 bytes
+g22_Tabla_SIN_y_COS.asm:180
+   - ADD  R6, R6, #1
+   + ADD  R6, R6, #2
+   # pop de 1 palabra = 2 bytes
+g22_Tabla_SIN_y_COS.asm:182
+   - ADD  R6, R6, #1
+   + ADD  R6, R6, #2
+   # pop de 1 palabra = 2 bytes
+g22_Tabla_SIN_y_COS.asm:184
+   - ADD  R6, R6, #1
+   + ADD  R6, R6, #2
+   # pop de 1 palabra = 2 bytes
+g22_Tabla_SIN_y_COS.asm:186
+   - ADD  R6, R6, #1
+   + ADD  R6, R6, #2
+   # pop de 1 palabra = 2 bytes
+g22_Tabla_SIN_y_COS.asm:411
+   - ADD  R6, R6, #1
+   + ADD  R6, R6, #2
+   # pop de 1 palabra = 2 bytes
+g22_Tabla_SIN_y_COS.asm:413
+   - ADD  R6, R6, #1
+   + ADD  R6, R6, #2
+   # pop de 1 palabra = 2 bytes
+g22_Tabla_SIN_y_COS.asm:415
+   - ADD  R6, R6, #1
+   + ADD  R6, R6, #2
+   # pop de 1 palabra = 2 bytes
+g22_Tabla_SIN_y_COS.asm:417
+   - ADD  R6, R6, #1
+   + ADD  R6, R6, #2
+   # pop de 1 palabra = 2 bytes
+g22_Tabla_SIN_y_COS.asm:419
+   - ADD  R6, R6, #1
+   + ADD  R6, R6, #2
+   # pop de 1 palabra = 2 bytes
+g22_Tabla_SIN_y_COS.asm:421
+   - ADD  R6, R6, #1
+   + ADD  R6, R6, #2
+   # pop de 1 palabra = 2 bytes
+g19_cordic_multiplicacion.asm:349
+   - ADD  R6, R6, #1         ; siguiente peso de la tabla
+   + ADD  R6, R6, #2         ; siguiente peso de la tabla
+   # puntero a CM_TABLA_Z avanza 1 palabra = 2 bytes
+g6_EXP.asm:365
+   - LDR R7, R5, #16
+   + LD R7, TRABAJO+32
+g6_EXP.asm:346
+   - ADD R3, R3, #-1
+   + ADD R3, R3, #-2
+   # puntero retrocede 1 palabra = 2 bytes
+g6_EXP.asm:345
+   - LDR R3, R5, #17
+   + LD R3, TRABAJO+34
+g6_EXP.asm:312
+   - STR R3, R5, #17
+   + ST R3, TRABAJO+34
+   # idem offset 17
+g6_EXP.asm:310
+   - ADD R3, R5, #15
+   + ADD R3, R5, #15 / ADD R3, R3, #15
+   # &TRABAJO+15 palabras = +30 bytes
+g6_EXP.asm:301
+   - STR R7, R5, #16
+   + ST R7, TRABAJO+32
+   # offset 16 palabras no entra en LDH/STH (5 bits): acceso PC-relativo
+g6_EXP.asm:263
+   - ADD R0, R0, #4     ; 17 constantes de dos palabras por fila.
+   + ADD R0, R0, #15 / ADD R0, R0, #15 / ADD R0, R0, #8     ; 17 constantes de dos palabras por fila.
+   # fila de 17x2 palabras = 68 bytes (antes 34 palabras)
+g6_EXP.asm:196
+   - ADD R3, R3, #-2    ; Digito anterior en la misma fila.
+   + ADD R3, R3, #-4    ; Digito anterior en la misma fila.
+   # tabla de pares de palabras: paso de 2 palabras = 4 bytes
+g27_main_menu_PROGRESO.asm:460
+   - ADD R4 R4 #4                        ;
+   + ADD R4 R4 #8                        ;
+   # cursor_de_op.incr(4 palabras) = 8 bytes
+g27_main_menu_PROGRESO.asm:437
+   - ADD R0 R0 R1                        ;
+   + ADD R1 R1 R1 / ADD R0 R0 R1                        ;
+   # indice en vector de punteros: *2 (palabras de 2 bytes)
+g27_main_menu_PROGRESO.asm:409
+   - ADD R0 R0 R1                        ;
+   + ADD R1 R1 R1 / ADD R0 R0 R1                        ;
+   # indice en vector de punteros: *2 (palabras de 2 bytes)
+g27_main_menu_PROGRESO.asm:393
+   - ADD R0 R0 R1                        ;
+   + ADD R1 R1 R1 / ADD R0 R0 R1                        ;
+   # indice en vector de punteros: *2 (palabras de 2 bytes)
+g27_main_menu_PROGRESO.asm:299
+   - ADD R0 R0 R1                        ;
+   + ADD R1 R1 R1 / ADD R0 R0 R1                        ;
+   # indice en vector de punteros: *2 (palabras de 2 bytes)
+g27_main_menu_PROGRESO.asm:275
+   - ADD R0 R0 R1                        ;
+   + ADD R1 R1 R1 / ADD R0 R0 R1                        ;
+   # indice en vector de punteros: *2 (palabras de 2 bytes)
+g27_main_menu_PROGRESO.asm:259
+   - ADD R0 R0 R1                        ;
+   + ADD R1 R1 R1 / ADD R0 R0 R1                        ;
+   # indice en vector de punteros: *2 (palabras de 2 bytes)
+g27_main_menu_PROGRESO.asm:109
+   - ADD R5 R5 R0                        ;
+   + ADD R0 R0 R0 / ADD R5 R5 R0                        ;
+   # indice en tabla de nodos: *2
+g27_main_menu_PROGRESO.asm:105
+   - ADD R1 R1 #1                        ;
+   + ADD R1 R1 #2                        ;
+   # cursor_de_op.incr(): 1 palabra = 2 bytes
+g27_main_menu_PROGRESO.asm:81
+   - ADD R1 R1 R0                        ;
+   + ADD R0 R0 R0 / ADD R1 R1 R0                        ;
+   # indice en vector de nodos siguientes: *2
+g27_main_menu_PROGRESO.asm:65
+   - ADD R0 R0 #1                        ;       cursor_de_op.incr()
+   + ADD R0 R0 #2                        ;       cursor_de_op.incr()
+   # cursor_de_op.incr()
+g27_todec.asm:44
+   - STR R0 R1 #0                        ;
+   + STB R0 R1 #0                        ;
+   # texto en memoria = cadena de bytes (STB/LDB, cursor +1)
+g27_todec.asm:66
+   - STR R0 R1 #0                        ;
+   + STB R0 R1 #0                        ;
+   # texto en memoria = cadena de bytes (STB/LDB, cursor +1)
+g27_todec.asm:101
+   - STR R0 R1 #0                        ;
+   + STB R0 R1 #0                        ;
+   # texto en memoria = cadena de bytes (STB/LDB, cursor +1)
+g27_todec.asm:120
+   - STR R0 R1 #0                        ;
+   + STB R0 R1 #0                        ;
+   # texto en memoria = cadena de bytes (STB/LDB, cursor +1)
+g27_todec.asm:133
+   - STR R0 R1 #0                        ;
+   + STB R0 R1 #0                        ;
+   # texto en memoria = cadena de bytes (STB/LDB, cursor +1)
+g27_todec.asm:141
+   - STR R0 R1 #0                        ;
+   + STB R0 R1 #0                        ;
+   # texto en memoria = cadena de bytes (STB/LDB, cursor +1)
+g27_todec.asm:148
+   - STR R0 R1 #0                        ;       texto = texto + '\0'
+   + STB R0 R1 #0                        ;       texto = texto + '\0'
+   # texto en memoria = cadena de bytes (STB/LDB, cursor +1)
+g27_todec.asm:156
+   - STR R0 R1 #0                        ;
+   + STB R0 R1 #0                        ;
+   # texto en memoria = cadena de bytes (STB/LDB, cursor +1)
+g27_todec.asm:240
+   - STR R0 R1 #0                        ;
+   + STB R0 R1 #0                        ;
+   # texto en memoria = cadena de bytes (STB/LDB, cursor +1)
+g27_todec.asm:266
+   - STR R0 R1 #0                        ;
+   + STB R0 R1 #0                        ;
+   # texto en memoria = cadena de bytes (STB/LDB, cursor +1)
+g27_todec.asm:107
+   - ADD R5 R5 #2                        ;       expresiones.incr(2)
+   + ADD R5 R5 #4                        ;       expresiones.incr(2)
+   # tabla de pares de palabras: incr(2 palabras) = 4 bytes
+g27_todec.asm:256
+   - ADD R5 R5 #2                        ;       expresiones.incr(2)
+   + ADD R5 R5 #4                        ;       expresiones.incr(2)
+   # tabla de pares de palabras: incr(2 palabras) = 4 bytes
+g27_todec.asm:73
+   - ADD R5 R5 #8                        ;   [R5] expresiones    #(+8 por que comenzamos en 5to digito)
+   + ;   [R5] expresiones    #(+8 por que comenzamos en 5to digito)
+   # offset de 8 palabras (16 bytes) pasa al LEA de la linea anterior
+g27_todec.asm:72
+   - LEA R5 todec_expr_vec               ;
+   + LEA R5 todec_expr_vec+16               ;
+g27_getline.asm:35
+   - STR R0 R2 #0                        ;       cursor.write(char)
+   + STB R0 R2 #0                        ;       cursor.write(char)
+   # texto en memoria = cadena de bytes (STB/LDB, cursor +1)
+g27_getline.asm:44
+   - STR R0 R2 #0                        ;   cursor.write('\0')
+   + STB R0 R2 #0                        ;   cursor.write('\0')
+   # texto en memoria = cadena de bytes (STB/LDB, cursor +1)
+g27_fromdec.asm:36
+   - LDR R0 R4 #0                        ;   [R0] char = texto.peek()
+   + LDB R0 R4 #0                        ;   [R0] char = texto.peek()
+   # texto en memoria = cadena de bytes (STB/LDB, cursor +1)
+g27_fromdec.asm:52
+   - LDR R0 R4 #0                        ;       [R0] char = texto.peek()
+   + LDB R0 R4 #0                        ;       [R0] char = texto.peek()
+   # texto en memoria = cadena de bytes (STB/LDB, cursor +1)
+g27_fromdec.asm:131
+   - LDR R0 R4 #0                        ;       [R0] char = texto.peek()
+   + LDB R0 R4 #0                        ;       [R0] char = texto.peek()
+   # texto en memoria = cadena de bytes (STB/LDB, cursor +1)
+g27_fromhex.asm:23
+   - LDR R2 R1 #0                        ;   [R2] char = texto.peek()
+   + LDB R2 R1 #0                        ;   [R2] char = texto.peek()
+   # texto en memoria = cadena de bytes (STB/LDB, cursor +1)
+g27_fromhex.asm:32
+   - LDR R3 R1 #0                        ;       [R3] char = texto.peek()
+   + LDB R3 R1 #0                        ;       [R3] char = texto.peek()
+   # texto en memoria = cadena de bytes (STB/LDB, cursor +1)
+g27_getcfiltered.asm:27
+   - LDR R2 R1 #0                        ;           [R2] char_a = filtro.peek(0)
+   + LDB R2 R1 #0                        ;           [R2] char_a = filtro.peek(0)
+   # el filtro es un .STRINGZ (bytes)
+g27_getcfiltered.asm:30
+   - LDR R3 R1 #1                        ;           [R3] char_b = filtro.peek(1)
+   + LDB R3 R1 #1                        ;           [R3] char_b = filtro.peek(1)
+   # el filtro es un .STRINGZ (bytes)
+g27_main_menu_PROGRESO.asm:128
+   - STR R0 R1 #0                        ;
+   + STB R0 R1 #0                        ;
+   # texto en memoria = cadena de bytes (STB/LDB, cursor +1)
+g27_main_menu_PROGRESO.asm:130
+   - STR R0 R1 #1                        ;
+   + STB R0 R1 #1                        ;
+   # texto en memoria = cadena de bytes (STB/LDB, cursor +1)
+g22_Tabla_SIN_y_COS.asm:287
+   - ADD  R5, R5, R4
+   + ADD  R4, R4, R4 / ADD  R5, R5, R4
+   # indice de tabla de palabras: *2 (R4 se reinicia justo despues)
+g12_subrutina_grupo_12.asm:99
+   - ADD R4, R4, R3
+   + ADD R3, R3, R3 / ADD R4, R4, R3
+   # indice de tabla de palabras: *2 (R3 se recarga despues)
+g11_CORDICLog.asm:90
+   - NEXT    ADD  R4, R4, #1
+   + NEXT    ADD  R4, R4, #2
+   # R4 es el indice de las tablas SEQ_I y LUT_ATANH: avanza 1 palabra = 2 bytes
+g14_log_borchardt_q8_7.asm:219
+   - ADD R1, R1, R2
+   + ADD R2, R2, R2 / ADD R1, R1, R2
+   # indice de tabla de palabras: *2 (R2 no se usa mas hasta restaurarlo)
+
+g21_senotaylor_subrutina.asm  (REESCRITURA, 3/12; el port fiel sin esto esta en verificacion/port_fiel/)
+   - CALCULAR_SENO: bucles de multiplicacion/division por suma y resta repetida (base 32768)
+   + productos de 32 bits y divisiones con MUL / DIV / SHR de la ISA (a*b/4096 = h*H + ((h*L + l*H + ((l*L)>>6))>>6))
+   # mismo calculo y mismos truncamientos; 357.574 -> 136.243 instrucciones; ver CAMBIOS_PORTADO.md

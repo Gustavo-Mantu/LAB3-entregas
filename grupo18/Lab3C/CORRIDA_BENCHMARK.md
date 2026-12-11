@@ -1,0 +1,286 @@
+# Corrida Benchmark: driver_auto.comparar_driver (23 operaciones)
+
+## Resumen de métricas
+
+`	ext
+Operaciones ejecutadas: 23 (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23); pendientes: ninguna.
+Resultado: NO COINCIDEN
+  - las salidas difieren desde el byte 1008
+LC-3: HALTED, instrucciones 357503 (límite 2000000), salida 1617 bytes, PC x3004 (palabra)
+nativa: HALTED, instrucciones 286572 (límite 2000000), salida 1617 bytes, PC x300E (byte)
+Longitud de la salida: LC-3 1617 bytes, nativa 1617 bytes
+Primera diferencia en el byte 1008: LC-3 x31 '1', nativa x30 '0'
+Diferencia de instrucciones (nativa - LC-3): -70931, absoluta 70931
+Nota: son cantidades de instrucciones ejecutadas, no tiempos ni ciclos.
+Resultados guardados iguales: False
+Instrucciones   total   driver  impresión  rutinas
+LC-3           357503     5856     103286   248361
+nativa         286572     2441     115477   168654
+`
+
+- **Coinciden**: False
+- **Operaciones en bloque**: 23
+- **Ejecutadas (integradas)**: 23
+- **Pendientes**: 0 ([])
+
+## Salida completa (LC-3)
+
+`	ext
+
+
+==REDUCCION DE ARGUMENTO (CORDIC)==
+(Q3.12) 2.356201171
+(Q3.12) -0.78515625
+
+
+==SENO TRIGONOMETRICO (TAYLOR)==
+(int) 600
+(Q3.12) 0.865966796
+
+
+==SENO TRIGONOMETRICO (TABLE)==
+(Q3.12) 1.04711914
+(Q1.14) 0.865966796
+
+
+==SENO TRIGONOMETRICO (CHEVYSHEV-PADE)==
+(Q3.12) 1.04711914
+(Q1.14) 0.865905761
+
+
+==COSENO TRIGONOMETRICO (TABLE)==
+(Q3.12) 1.04711914
+(Q1.14) 0.500061035
+
+
+==EXPRESION CON BASE (HEX)==
+(int) 1342
+Hexadecimal: 053E
+
+
+==EXPRESION CON BASE (BIN)==
+(int) -1078
+Binario: 1111101111001010
+
+
+==RAIZ CUADRADA (NON RESTORING)==
+(Q7.8) 4.35546875
+(Q6.9) 2.087890625
+
+
+==RAIZ CUADRADA (NEWTON-RAPHSON)==
+(Q15.16) 4.356979368
+(Q15.16) 2.08984375
+
+
+==EXPONENCIACION==
+(Q3.12) 1
+(Q7.8) 2.71875
+
+
+==POTENCIACION (MULTIPLICACIONES SUCESIVAS)==
+(Q7.8) -2
+(int) 5
+(Q7.8) -32
+
+
+==POTENCIACION (EXPONENCIACION BINARIA)==
+(int) -2
+(int) 5
+(int) -32
+
+
+==MULTIPLICACION (CORDIC)==
+(Q7.8) 13.828125
+(Q7.8) -7.23828125
+(Q7.8) -100.09375
+
+
+==MULTIPLICACION (BASIC)==
+(Q7.8) 13.828125
+(Q7.8) -7.23828125
+(Q15.16) -101.09185791
+
+
+==MULTIPLICACION (BOOTH)==
+(Q7.8) 13.828125
+(Q7.8) -7.23828125
+(Q7.8) -100.09375
+
+
+==DIVISION (LONG DIVISION)==
+(Q7.8) 6.3671875
+(Q7.8) 3.234375
+(Q7.8) 1.96484375
+
+
+==DIVISION (NEWTON-RAPHSON)==
+(Q7.8) 6.3671875
+(Q7.8) 3.234375
+(Q7.8) 1.96875
+
+
+==DIVISION (CORDIC)==
+(Q0.15) 0.25
+(Q0.15) 0.700012206
+(Q0.15) 0.357147215
+
+
+==LOGARITMO== (BORCHARDT)
+(Q8.7) 2
+(Q8.7) 0.6953125
+
+
+==LOGARITMO== (CORDIC)
+(Q3.12) 2
+(Q3.12) 0.693359375
+
+
+==MAXIMO COMUN DIVISOR==
+(int) 48
+(int) 18
+(int) 6
+
+
+==MINIMO COMUN MULTIPLO==
+(int) 16
+(int) 38
+(int) 304
+
+
+==Q3.12 -> Q7.8==
+(Q3.12) 5.366210937
+(Q7.8) 5.36328125
+
+`
+
+## Salida completa (ISA nativa)
+
+`	ext
+
+
+==REDUCCION DE ARGUMENTO (CORDIC)==
+(Q3.12) 2.356201171
+(Q3.12) -0.78515625
+
+
+==SENO TRIGONOMETRICO (TAYLOR)==
+(int) 600
+(Q3.12) 0.865966796
+
+
+==SENO TRIGONOMETRICO (TABLE)==
+(Q3.12) 1.04711914
+(Q1.14) 0.865966796
+
+
+==SENO TRIGONOMETRICO (CHEVYSHEV-PADE)==
+(Q3.12) 1.04711914
+(Q1.14) 0.865905761
+
+
+==COSENO TRIGONOMETRICO (TABLE)==
+(Q3.12) 1.04711914
+(Q1.14) 0.500061035
+
+
+==EXPRESION CON BASE (HEX)==
+(int) 1342
+Hexadecimal: 053E
+
+
+==EXPRESION CON BASE (BIN)==
+(int) -1078
+Binario: 1111101111001010
+
+
+==RAIZ CUADRADA (NON RESTORING)==
+(Q7.8) 4.35546875
+(Q6.9) 2.087890625
+
+
+==RAIZ CUADRADA (NEWTON-RAPHSON)==
+(Q15.16) 4.356979368
+(Q15.16) 2.08984375
+
+
+==EXPONENCIACION==
+(Q3.12) 1
+(Q7.8) 2.71875
+
+
+==POTENCIACION (MULTIPLICACIONES SUCESIVAS)==
+(Q7.8) -2
+(int) 5
+(Q7.8) -32
+
+
+==POTENCIACION (EXPONENCIACION BINARIA)==
+(int) -2
+(int) 5
+(int) -32
+
+
+==MULTIPLICACION (CORDIC)==
+(Q7.8) 13.828125
+(Q7.8) -7.23828125
+(Q7.8) -100.09375
+
+
+==MULTIPLICACION (BASIC)==
+(Q7.8) 13.828125
+(Q7.8) -7.23828125
+(Q15.16) -100.09185791
+
+
+==MULTIPLICACION (BOOTH)==
+(Q7.8) 13.828125
+(Q7.8) -7.23828125
+(Q7.8) -100.09375
+
+
+==DIVISION (LONG DIVISION)==
+(Q7.8) 6.3671875
+(Q7.8) 3.234375
+(Q7.8) 1.96484375
+
+
+==DIVISION (NEWTON-RAPHSON)==
+(Q7.8) 6.3671875
+(Q7.8) 3.234375
+(Q7.8) 1.96875
+
+
+==DIVISION (CORDIC)==
+(Q0.15) 0.25
+(Q0.15) 0.700012206
+(Q0.15) 0.357147215
+
+
+==LOGARITMO== (BORCHARDT)
+(Q8.7) 2
+(Q8.7) 0.6953125
+
+
+==LOGARITMO== (CORDIC)
+(Q3.12) 2
+(Q3.12) 0.693359375
+
+
+==MAXIMO COMUN DIVISOR==
+(int) 48
+(int) 18
+(int) 6
+
+
+==MINIMO COMUN MULTIPLO==
+(int) 16
+(int) 38
+(int) 304
+
+
+==Q3.12 -> Q7.8==
+(Q3.12) 5.366210937
+(Q7.8) 5.36328125
+
+`

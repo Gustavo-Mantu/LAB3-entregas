@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 716" width="1000" height="716" font-family="Arial, Helvetica, sans-serif" font-size="12">
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3A1520"/>
+    </marker>
+    <style>
+      .lc3 { fill: #ffffff; stroke: #7B2D43; stroke-width: 1.2; }
+      .mod { fill: #FAEDF0; stroke: #7B2D43; stroke-width: 2.6; }
+      .nue { fill: #EDBFCB; stroke: #7B2D43; stroke-width: 2.6; }
+      .t { fill: #2B2622; }
+      .b { font-weight: bold; }
+      .s { font-size: 11px; fill: #4A3F3A; }
+      .l { stroke: #3A1520; stroke-width: 1.4; fill: none; }
+      .c { stroke: #C99A2E; stroke-width: 1.6; fill: none; stroke-dasharray: 5 4; }
+      .bus { stroke: #3A1520; stroke-width: 6; }
+    </style>
+  </defs>
+  <rect width="1000" height="716" fill="#ffffff"/>
+  <rect x="0" y="0" width="1000" height="5" fill="#C99A2E"/>
+  <text x="500" y="24" text-anchor="middle" class="b" font-size="17" style="fill:#7B2D43">Camino de datos supuesto para el modelo de ciclos por instrucción · ISA LOVELACE</text>
+
+  <!-- ===== fila superior ===== -->
+  <rect class="mod" x="30" y="50" width="130" height="64" rx="4"/>
+  <text x="95" y="72" text-anchor="middle" class="t b">PC</text>
+  <text x="95" y="89" text-anchor="middle" class="s">incremento +2</text>
+  <text x="95" y="104" text-anchor="middle" class="s">(antes +1)</text>
+
+  <rect class="mod" x="190" y="50" width="190" height="64" rx="4"/>
+  <text x="285" y="72" text-anchor="middle" class="t b">Sumador de direcciones</text>
+  <text x="285" y="89" text-anchor="middle" class="s">PC o BaseR + 2·SEXT(offset)</text>
+  <text x="285" y="104" text-anchor="middle" class="s">(el ×2 es un cable corrido)</text>
+
+  <rect class="mod" x="690" y="50" width="280" height="80" rx="4"/>
+  <text x="830" y="72" text-anchor="middle" class="t b">Unidad de control</text>
+  <text x="830" y="89" text-anchor="middle" class="s">máquina de estados, opcode de 5 bits</text>
+  <text x="830" y="104" text-anchor="middle" class="s">+ contador de 5 bits (MUL, DIV, PUSH, POP)</text>
+  <text x="830" y="119" text-anchor="middle" class="s">+ excepciones: alineación e inválida</text>
+
+  <rect class="lc3" x="690" y="150" width="280" height="40" rx="4"/>
+  <text x="830" y="175" text-anchor="middle" class="t b">IR (registro de instrucción)</text>
+
+  <rect class="mod" x="690" y="210" width="280" height="54" rx="4"/>
+  <text x="830" y="231" text-anchor="middle" class="t b">PSR: privilegio · N Z P · C V</text>
+  <text x="830" y="248" text-anchor="middle" class="s">C y V son nuevas (2 flip-flops)</text>
+
+  <!-- ===== fila central ===== -->
+  <rect class="lc3" x="30" y="160" width="140" height="150" rx="4"/>
+  <text x="100" y="200" text-anchor="middle" class="t b">Banco de registros</text>
+  <text x="100" y="220" text-anchor="middle" class="s">R0–R7, 16 bits</text>
+  <text x="100" y="236" text-anchor="middle" class="s">2 lecturas, 1 escritura</text>
+  <text x="100" y="262" text-anchor="middle" class="s">R6 = pila</text>
+  <text x="100" y="278" text-anchor="middle" class="s">R7 = retorno</text>
+
+  <rect class="nue" x="200" y="160" width="160" height="62" rx="4"/>
+  <text x="280" y="182" text-anchor="middle" class="t b">Detector de signo/cero</text>
+  <text x="280" y="199" text-anchor="middle" class="s">del registro leído</text>
+  <text x="280" y="214" text-anchor="middle" class="s">(BRR y DBP)</text>
+
+  <rect class="nue" x="200" y="240" width="160" height="70" rx="4"/>
+  <text x="280" y="262" text-anchor="middle" class="t b">Codificador de prioridad</text>
+  <text x="280" y="279" text-anchor="middle" class="s">máscara de 8 bits → registro</text>
+  <text x="280" y="296" text-anchor="middle" class="s">(PUSH y POP)</text>
+
+  <rect class="mod" x="390" y="160" width="150" height="80" rx="4"/>
+  <text x="465" y="181" text-anchor="middle" class="t b">ALU</text>
+  <text x="465" y="198" text-anchor="middle" class="s">ADD SUB ADC ADDX</text>
+  <text x="465" y="213" text-anchor="middle" class="s">AND OR XOR NOT</text>
+  <text x="465" y="230" text-anchor="middle" class="s">acarreo y desborde → C, V</text>
+
+  <rect class="nue" x="390" y="256" width="150" height="54" rx="4"/>
+  <text x="465" y="277" text-anchor="middle" class="t b">Desplazador de barril</text>
+  <text x="465" y="294" text-anchor="middle" class="s">17 bits · LSL LSR ASR RLC</text>
+
+  <rect class="nue" x="560" y="160" width="110" height="150" rx="4"/>
+  <text x="615" y="182" text-anchor="middle" class="t b">Unidad</text>
+  <text x="615" y="198" text-anchor="middle" class="t b">MUL/DIV</text>
+  <text x="615" y="216" text-anchor="middle" class="s">secuencial</text>
+  <text x="615" y="236" text-anchor="middle" class="s">A (17 bits)</text>
+  <text x="615" y="251" text-anchor="middle" class="s">Q (16 bits)</text>
+  <text x="615" y="271" text-anchor="middle" class="s">usa el sumador</text>
+  <text x="615" y="286" text-anchor="middle" class="s">de la ALU</text>
+  <text x="615" y="301" text-anchor="middle" class="s">1 bit por ciclo</text>
+
+  <!-- conexiones de la fila central -->
+  <path class="l" d="M540,200 L560,200" marker-end="url(#f)" marker-start="url(#f)"/>
+  <path class="l" d="M170,190 L200,190" marker-end="url(#f)"/>
+  <path class="l" d="M360,275 L380,275 L380,325 L120,325 L120,310" marker-end="url(#f)"/>
+  <path class="l" d="M150,160 L150,145 L465,145 L465,160" marker-end="url(#f)"/>
+  <path class="l" d="M160,82 L190,82" marker-end="url(#f)"/>
+  <path class="l" d="M190,102 L160,102" marker-end="url(#f)"/>
+  <path class="l" d="M60,160 L60,130 L285,130 L285,114" marker-end="url(#f)"/>
+  <path class="l" d="M830,150 L830,130" marker-end="url(#f)"/>
+  <path class="c" d="M280,160 L280,152 L550,152 L550,90 L690,90" marker-end="url(#f)"/>
+  <text x="560" y="84" class="s" fill="#A87A16">condición del salto</text>
+  <path class="c" d="M970,237 L980,237 L980,100 L970,100" marker-end="url(#f)"/>
+
+  <!-- ===== bus ===== -->
+  <line class="bus" x1="30" y1="370" x2="970" y2="370"/>
+  <text x="970" y="392" text-anchor="end" class="t b">Bus del procesador (16 bits)</text>
+  <path class="l" d="M100,310 L100,366" marker-start="url(#f)" marker-end="url(#f)"/>
+  <path class="l" d="M465,310 L465,366" marker-end="url(#f)"/>
+  <path class="l" d="M540,230 L550,230 L550,366" marker-end="url(#f)"/>
+  <path class="l" d="M615,310 L615,366" marker-end="url(#f)"/>
+  <path class="l" d="M180,366 L180,114 L160,114" marker-end="url(#f)"/>
+  <path class="l" d="M375,114 L375,366" marker-end="url(#f)"/>
+  <path class="l" d="M685,366 L685,170 L690,170" marker-end="url(#f)"/>
+  <path class="l" d="M940,264 L940,366" marker-start="url(#f)" marker-end="url(#f)"/>
+
+  <!-- ===== fila inferior: memoria ===== -->
+  <rect class="lc3" x="190" y="420" width="120" height="40" rx="4"/>
+  <text x="250" y="445" text-anchor="middle" class="t b">MAR</text>
+  <rect class="nue" x="190" y="480" width="120" height="70" rx="4"/>
+  <text x="250" y="502" text-anchor="middle" class="t b">Control de</text>
+  <text x="250" y="518" text-anchor="middle" class="t b">alineación</text>
+  <text x="250" y="537" text-anchor="middle" class="s">bit 0 de la dirección</text>
+  <path class="l" d="M250,374 L250,420" marker-end="url(#f)"/>
+  <path class="l" d="M250,460 L250,480" marker-end="url(#f)"/>
+  <path class="c" d="M310,515 L335,515 L335,600 L990,600 L990,70 L970,70" marker-end="url(#f)"/>
+  <text x="560" y="595" text-anchor="middle" class="s" fill="#A87A16">excepción a la unidad de control</text>
+
+  <rect class="lc3" x="360" y="420" width="120" height="40" rx="4"/>
+  <text x="420" y="445" text-anchor="middle" class="t b">MDR</text>
+  <rect class="nue" x="360" y="480" width="200" height="70" rx="4"/>
+  <text x="460" y="502" text-anchor="middle" class="t b">Selección de byte</text>
+  <text x="460" y="519" text-anchor="middle" class="s">byte bajo o alto, SEXT de 8 bits</text>
+  <text x="460" y="535" text-anchor="middle" class="s">LDB LDBH STB STBH</text>
+  <path class="l" d="M420,374 L420,420" marker-start="url(#f)" marker-end="url(#f)"/>
+  <path class="l" d="M420,460 L420,480" marker-start="url(#f)" marker-end="url(#f)"/>
+
+  <rect class="mod" x="620" y="420" width="350" height="140" rx="4"/>
+  <text x="795" y="446" text-anchor="middle" class="t b">Memoria de 64 KiB direccionable por byte</text>
+  <rect class="lc3" x="640" y="460" width="150" height="50" rx="3"/>
+  <text x="715" y="481" text-anchor="middle" class="t">banco par</text>
+  <text x="715" y="498" text-anchor="middle" class="s">byte bajo</text>
+  <rect class="lc3" x="800" y="460" width="150" height="50" rx="3"/>
+  <text x="875" y="481" text-anchor="middle" class="t">banco impar</text>
+  <text x="875" y="498" text-anchor="middle" class="s">byte alto</text>
+  <text x="795" y="534" text-anchor="middle" class="s">una palabra = los dos bancos a la vez</text>
+  <text x="795" y="550" text-anchor="middle" class="s">habilitación de escritura por byte</text>
+  <path class="l" d="M310,440 L330,440 L330,410 L640,410 L640,420" marker-end="url(#f)"/>
+  <path class="l" d="M560,515 L620,515" marker-start="url(#f)" marker-end="url(#f)"/>
+  <text x="590" y="508" text-anchor="middle" class="s">datos</text>
+  <text x="485" y="405" class="s">dirección</text>
+
+  <!-- ===== referencias ===== -->
+  <rect class="lc3" x="30" y="630" width="26" height="18"/>
+  <text x="64" y="644" class="t">igual que la LC-3</text>
+  <rect class="mod" x="220" y="630" width="26" height="18"/>
+  <text x="254" y="644" class="t">modificado</text>
+  <rect class="nue" x="370" y="630" width="26" height="18"/>
+  <text x="404" y="644" class="t">nuevo</text>
+  <line class="l" x1="480" y1="639" x2="520" y2="639"/>
+  <text x="528" y="644" class="t">datos</text>
+  <line class="c" x1="590" y1="639" x2="630" y2="639"/>
+  <text x="638" y="644" class="t">señales de control</text>
+  <text x="30" y="678" class="s">Esquema por bloques, derivado del procesador de la LC-3 de Patt y Patel. Justifica cuántos ciclos (etapas IF, ID, EX, MEM y WB) asigna el modelo de</text>
+  <text x="30" y="694" class="s">ciclos por instrucción a cada clase de instrucción para estimar el tiempo de ejecución; no es un procesador diseñado ni simulado. Las señales de</text>
+  <text x="30" y="710" class="s">control de cada bloque salen de la unidad de control y no se dibujan.</text>
+</svg>

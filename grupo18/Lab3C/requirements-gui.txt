@@ -1,0 +1,13 @@
+# Dependencias de la interfaz gráfica del IDE (python3 -m ide).
+#
+# El ensamblador, el simulador y la suite de pruebas NO necesitan nada de esto:
+# usan solo la biblioteca estándar de Python.
+#
+# Instalación (desde la raíz del proyecto):
+#   python3 -m venv .venv
+#   source .venv/bin/activate
+#   pip install -r requirements-gui.txt
+#
+# Una vez instalado, conviene fijar la versión exacta para que el entorno sea
+# reproducible: reemplazar la línea de abajo por la que muestra `pip freeze | grep PySide6`.
+PySide6>=6.5,!=6.12.0

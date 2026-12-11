@@ -1,0 +1,1917 @@
+{
+  "descripcion": "Manifiesto del benchmark LC-3 de la cátedra (fase 6). Los campos \"derivado\" y \"estado\" los escribe run_benchmark.py --actualizar-manifiesto a partir de los fuentes; el resto es configuración explícita. \"sha256\" es la huella de cada original al crear el manifiesto: si un archivo cambia, el runner falla.",
+  "version": 1,
+  "benchmark": {
+    "carpeta_por_defecto": "/home/gregor/Escritorio/benchmark_actual",
+    "variable_de_entorno": "LC3_BENCHMARK_DIR",
+    "archivos": 38,
+    "principal": "main_grupo27.asm"
+  },
+  "convenciones": {
+    "R6_inicial": "xFE00",
+    "origen_por_defecto": "x3000",
+    "politica_dispositivos": "ERROR",
+    "max_pasos": 2000000,
+    "perfil_isa": "LC-3 2.ª edición (lc3.isa.LC3_PROFILE)"
+  },
+  "diferencias_conocidas": [
+    {
+      "id": "C5-g3-1",
+      "atribucion": "defecto del benchmark (g3_MultiplicacionSHIFTandADD.asm)",
+      "evidencia": "Q8_BUCLE suma un acarreo cuando la palabra baja anterior y el sumando son positivos y el resultado tiene el bit 15 en 1 (rama \"ADD R0, R0, #0 / BRn Q8_ACARREO\", líneas 68-71 del original). Caso mínimo x3000 x x0003: devuelve x0001:x9000, el producto exacto es x0000:x9000."
+    },
+    {
+      "id": "C5-g3-2",
+      "atribucion": "defecto del benchmark (g3_MultiplicacionSHIFTandADD.asm)",
+      "evidencia": "Q8_BUCLE suma un acarreo cuando la palabra baja anterior y el sumando son positivos y el resultado tiene el bit 15 en 1 (rama \"ADD R0, R0, #0 / BRn Q8_ACARREO\", líneas 68-71 del original). Caso mínimo x3000 x x0003: devuelve x0001:x9000, el producto exacto es x0000:x9000."
+    },
+    {
+      "id": "C6-14",
+      "atribucion": "defecto del benchmark (g3_MultiplicacionSHIFTandADD.asm)",
+      "evidencia": "Q8_BUCLE suma un acarreo cuando la palabra baja anterior y el sumando son positivos y el resultado tiene el bit 15 en 1 (rama \"ADD R0, R0, #0 / BRn Q8_ACARREO\", líneas 68-71 del original). Caso mínimo x3000 x x0003: devuelve x0001:x9000, el producto exacto es x0000:x9000."
+    }
+  ],
+  "modulos": [
+    {
+      "id": "main_grupo27",
+      "archivo": "main_grupo27.asm",
+      "sha256": "2ed49fa2e73c3cdb9765261dae1141e8324c442b870a108237b2fb7eb761bffd",
+      "clasificacion": "T1",
+      "clasificacion_fuente": "Auditoría LC-3 Etapa 2, \"Matriz de compatibilidad por módulo\" (págs. 14-17); estimación estática para la ISA nativa por bytes",
+      "raiz_independiente": false,
+      "rol": "programa principal",
+      "adaptacion": null,
+      "motivo_sin_adaptacion": "En el modo LC-3 (memoria por palabras) el archivo se ensambla y ejecuta tal cual: la clasificación T1 describía la traducción a la ISA nativa por bytes.",
+      "observaciones": [
+        "El bloque alternativo programa_del_menu (comentado) anota x3396 como 13,265625; ese valor Q7.8 es 51,59 y su multiplicación BOOTH desborda (OVFV=1). Probablemente quiso decir #3396 = x0D44. No afecta al bloque completo, que es el que se ejecuta."
+      ],
+      "derivado": {
+        "dependencias": [
+          "g27_main_menu_PROGRESO"
+        ],
+        "externos_requeridos": [
+          "G27_MAIN_MENU_PROGRESO-MAIN_MENU"
+        ],
+        "simbolos_publicos": [],
+        "palabras": 141,
+        "orig": "x3000",
+        "instrucciones": 6
+      },
+      "estado": {
+        "N1": {
+          "estado": "OK",
+          "resumen": "147 líneas con contenido, 6 instrucciones, 1 .EXTERNAL, .END presente"
+        },
+        "N2": {
+          "estado": "OK",
+          "resumen": "módulo objeto de 141 palabras (.ORIG x3000), 4 etiquetas, 1 externos, 0 relocalizaciones locales"
+        },
+        "N3": {
+          "estado": "OK",
+          "resumen": "g19_cordic_multiplicacion: advertencia: se ignora .ORIG x3000 de 'g19_cordic_multiplicacion': módulo dependiente reubicado en x34D9; g21_senotaylor_subrutina: advertencia: se ignora .ORIG x3000 de 'g21_senotaylor_subrutina': módulo dependiente reubicado en x37BB"
+        },
+        "N4": {
+          "estado": "OK",
+          "resumen": "ejecutado en 1 escenarios que terminan en HALT sin error: MAIN (6); 6 instrucciones en el módulo"
+        },
+        "N5": {
+          "estado": "BLOQUEADO",
+          "resumen": "falta la salida de la cátedra para main_grupo27 (referencias/catedra/MAIN.txt): el formato del texto de la calculadora no está especificado en ningún contrato"
+        }
+      }
+    },
+    {
+      "id": "g10_division_larga",
+      "archivo": "lib/g10_division_larga.asm",
+      "sha256": "d77eacf856e2d523eb7c116ae275d0b25595db2302259c296440983b6b786848",
+      "clasificacion": "T1",
+      "clasificacion_fuente": "Auditoría LC-3 Etapa 2, \"Matriz de compatibilidad por módulo\" (págs. 14-17); estimación estática para la ISA nativa por bytes",
+      "raiz_independiente": false,
+      "rol": "biblioteca",
+      "adaptacion": null,
+      "motivo_sin_adaptacion": "En el modo LC-3 (memoria por palabras) el archivo se ensambla y ejecuta tal cual: la clasificación T1 describía la traducción a la ISA nativa por bytes.",
+      "observaciones": [],
+      "derivado": {
+        "dependencias": [],
+        "externos_requeridos": [],
+        "simbolos_publicos": [
+          "DIV_LONG"
+        ],
+        "palabras": 106,
+        "orig": null,
+        "instrucciones": 97
+      },
+      "estado": {
+        "N1": {
+          "estado": "OK",
+          "resumen": "107 líneas con contenido, 97 instrucciones, 0 .EXTERNAL, .END presente"
+        },
+        "N2": {
+          "estado": "OK",
+          "resumen": "módulo objeto de 106 palabras (sin .ORIG (reubicable)), 28 etiquetas, 0 externos, 0 relocalizaciones locales"
+        },
+        "N3": {
+          "estado": "OK",
+          "resumen": "raíz en x3000-x3069 (106 palabras, 1 módulos), 0 referencias externas propias resueltas, 0 relocalizaciones aplicadas, sin solapamientos; 37 módulos del benchmark no hacen falta"
+        },
+        "N4": {
+          "estado": "OK",
+          "resumen": "ejecutado en 13 escenarios que terminan en HALT sin error: MAIN (289), C6-16 (289), C6-16s (289), C6-bloque-silencioso (289) y 9 más; 2654 instrucciones en el módulo"
+        },
+        "N5": {
+          "estado": "OK",
+          "resumen": "validado contra el contrato del módulo, no contra una salida de la cátedra"
+        }
+      }
+    },
+    {
+      "id": "g11_CORDICLog",
+      "archivo": "lib/g11_CORDICLog.asm",
+      "sha256": "fd0af640b09f8da82e92558928662819587cce07e92c248619d6ee60e14fcf4b",
+      "clasificacion": "T3",
+      "clasificacion_fuente": "Auditoría LC-3 Etapa 2, \"Matriz de compatibilidad por módulo\" (págs. 14-17); estimación estática para la ISA nativa por bytes",
+      "raiz_independiente": false,
+      "rol": "biblioteca",
+      "adaptacion": null,
+      "motivo_sin_adaptacion": "Los punteros, tablas, cadenas y offsets que exigían portado asistido hacia la ISA por bytes ya están en las unidades de LC-3 (palabras): el original se ejecuta sin cambios y sus recorridos se ejercitan en C5/C6.",
+      "observaciones": [],
+      "derivado": {
+        "dependencias": [],
+        "externos_requeridos": [],
+        "simbolos_publicos": [
+          "CORDIC_LOG_BASE"
+        ],
+        "palabras": 156,
+        "orig": null,
+        "instrucciones": 113
+      },
+      "estado": {
+        "N1": {
+          "estado": "OK",
+          "resumen": "159 líneas con contenido, 113 instrucciones, 0 .EXTERNAL, .END presente"
+        },
+        "N2": {
+          "estado": "OK",
+          "resumen": "módulo objeto de 156 palabras (sin .ORIG (reubicable)), 34 etiquetas, 0 externos, 0 relocalizaciones locales"
+        },
+        "N3": {
+          "estado": "OK",
+          "resumen": "raíz en x3000-x309B (156 palabras, 1 módulos), 0 referencias externas propias resueltas, 0 relocalizaciones aplicadas, sin solapamientos; 37 módulos del benchmark no hacen falta"
+        },
+        "N4": {
+          "estado": "OK",
+          "resumen": "ejecutado en 6 escenarios que terminan en HALT sin error: MAIN (2511), C6-20 (2511), C6-20s (2511), C6-bloque-silencioso (2511) y 2 más; 10080 instrucciones en el módulo"
+        },
+        "N5": {
+          "estado": "BLOQUEADO",
+          "resumen": "falta referencia o contrato -> CORDIC_LOG_BASE: la precisión del resultado no está documentada (solo los casos m<=0)"
+        }
+      },
+      "sitios_auditados": [
+        {
+          "lineas": [
+            53,
+            54,
+            55
+          ],
+          "descripcion": "tabla SEQ_I con LEA + ADD R5,R5,R4"
+        },
+        {
+          "lineas": [
+            70,
+            85
+          ],
+          "descripcion": "tabla LUT_ATANH con LEA"
+        }
+      ]
+    },
+    {
+      "id": "g12_subrutina_grupo_12",
+      "archivo": "lib/g12_subrutina_grupo_12.asm",
+      "sha256": "d0f59e31ac56f0a9a6ca9185860960f0d8d9f614332b275de73c898cdbc07295",
+      "clasificacion": "T3",
+      "clasificacion_fuente": "Auditoría LC-3 Etapa 2, \"Matriz de compatibilidad por módulo\" (págs. 14-17); estimación estática para la ISA nativa por bytes",
+      "raiz_independiente": false,
+      "rol": "biblioteca",
+      "adaptacion": null,
+      "motivo_sin_adaptacion": "Los punteros, tablas, cadenas y offsets que exigían portado asistido hacia la ISA por bytes ya están en las unidades de LC-3 (palabras): el original se ejecuta sin cambios y sus recorridos se ejercitan en C5/C6.",
+      "observaciones": [],
+      "derivado": {
+        "dependencias": [],
+        "externos_requeridos": [],
+        "simbolos_publicos": [
+          "DIV_NEWTON"
+        ],
+        "palabras": 221,
+        "orig": null,
+        "instrucciones": 189
+      },
+      "estado": {
+        "N1": {
+          "estado": "OK",
+          "resumen": "252 líneas con contenido, 189 instrucciones, 0 .EXTERNAL, .END presente"
+        },
+        "N2": {
+          "estado": "OK",
+          "resumen": "módulo objeto de 221 palabras (sin .ORIG (reubicable)), 55 etiquetas, 0 externos, 0 relocalizaciones locales"
+        },
+        "N3": {
+          "estado": "OK",
+          "resumen": "raíz en x3000-x30DC (221 palabras, 1 módulos), 0 referencias externas propias resueltas, 0 relocalizaciones aplicadas, sin solapamientos; 37 módulos del benchmark no hacen falta"
+        },
+        "N4": {
+          "estado": "OK",
+          "resumen": "ejecutado en 4 escenarios que terminan en HALT sin error: MAIN (2244), C6-17 (2244), C6-17s (2244), C6-bloque-silencioso (2244); 8976 instrucciones en el módulo"
+        },
+        "N5": {
+          "estado": "BLOQUEADO",
+          "resumen": "falta referencia o contrato -> DIV_NEWTON: el archivo no tiene encabezado: solo el menú indica el formato (Q8, Q8 -> Q8) (lib/g27_main_menu_PROGRESO.asm:919); falta la precisión o el resultado esperado"
+        }
+      },
+      "sitios_auditados": [
+        {
+          "lineas": [
+            98,
+            99,
+            100
+          ],
+          "descripcion": "TABLA_LUT indexada (auditoría: líneas 98-100)"
+        }
+      ]
+    },
+    {
+      "id": "g14_log_borchardt_q8_7",
+      "archivo": "lib/g14_log_borchardt_q8_7.asm",
+      "sha256": "31f169da1ab29b41f5a0f0a9353bbdfb999ddd8eb88fc3b9e81ed72adef19308",
+      "clasificacion": "T3",
+      "clasificacion_fuente": "Auditoría LC-3 Etapa 2, \"Matriz de compatibilidad por módulo\" (págs. 14-17); estimación estática para la ISA nativa por bytes",
+      "raiz_independiente": false,
+      "rol": "biblioteca",
+      "adaptacion": null,
+      "motivo_sin_adaptacion": "Los punteros, tablas, cadenas y offsets que exigían portado asistido hacia la ISA por bytes ya están en las unidades de LC-3 (palabras): el original se ejecuta sin cambios y sus recorridos se ejercitan en C5/C6.",
+      "observaciones": [],
+      "derivado": {
+        "dependencias": [],
+        "externos_requeridos": [],
+        "simbolos_publicos": [
+          "LN_GENERAL_Q8_7"
+        ],
+        "palabras": 456,
+        "orig": null,
+        "instrucciones": 282
+      },
+      "estado": {
+        "N1": {
+          "estado": "OK",
+          "resumen": "495 líneas con contenido, 282 instrucciones, 0 .EXTERNAL, .END presente"
+        },
+        "N2": {
+          "estado": "OK",
+          "resumen": "módulo objeto de 456 palabras (sin .ORIG (reubicable)), 84 etiquetas, 0 externos, 0 relocalizaciones locales"
+        },
+        "N3": {
+          "estado": "OK",
+          "resumen": "raíz en x3000-x31C7 (456 palabras, 1 módulos), 0 referencias externas propias resueltas, 0 relocalizaciones aplicadas, sin solapamientos; 37 módulos del benchmark no hacen falta"
+        },
+        "N4": {
+          "estado": "OK",
+          "resumen": "ejecutado en 7 escenarios que terminan en HALT sin error: MAIN (2403), C6-19 (2403), C6-19s (2403), C6-bloque-silencioso (2403) y 3 más; 12045 instrucciones en el módulo"
+        },
+        "N5": {
+          "estado": "BLOQUEADO",
+          "resumen": "falta referencia o contrato -> LN_GENERAL_Q8_7: sin contrato de entrada/salida (solo el título del módulo y el formato Q8.7); falta el resultado esperado o la precisión"
+        }
+      },
+      "sitios_auditados": [
+        {
+          "lineas": [
+            218,
+            219,
+            220
+          ],
+          "descripcion": "TABLA_SQRT indexada (auditoría: líneas 218-220)"
+        }
+      ]
+    },
+    {
+      "id": "g15_G15_Q312_Q78",
+      "archivo": "lib/g15_G15_Q312_Q78.asm",
+      "sha256": "6f9ebf0d38c51260b56bc3942313edde83a901658bc1872b6c69c6c2188ade5d",
+      "clasificacion": "T1",
+      "clasificacion_fuente": "Auditoría LC-3 Etapa 2, \"Matriz de compatibilidad por módulo\" (págs. 14-17); estimación estática para la ISA nativa por bytes",
+      "raiz_independiente": false,
+      "rol": "biblioteca",
+      "adaptacion": null,
+      "motivo_sin_adaptacion": "En el modo LC-3 (memoria por palabras) el archivo se ensambla y ejecuta tal cual: la clasificación T1 describía la traducción a la ISA nativa por bytes.",
+      "observaciones": [],
+      "derivado": {
+        "dependencias": [],
+        "externos_requeridos": [],
+        "simbolos_publicos": [
+          "G15_Q312_Q78"
+        ],
+        "palabras": 46,
+        "orig": null,
+        "instrucciones": 42
+      },
+      "estado": {
+        "N1": {
+          "estado": "OK",
+          "resumen": "54 líneas con contenido, 42 instrucciones, 0 .EXTERNAL, .END presente"
+        },
+        "N2": {
+          "estado": "OK",
+          "resumen": "módulo objeto de 46 palabras (sin .ORIG (reubicable)), 11 etiquetas, 0 externos, 0 relocalizaciones locales"
+        },
+        "N3": {
+          "estado": "OK",
+          "resumen": "raíz en x3000-x302D (46 palabras, 1 módulos), 0 referencias externas propias resueltas, 0 relocalizaciones aplicadas, sin solapamientos; 37 módulos del benchmark no hacen falta"
+        },
+        "N4": {
+          "estado": "OK",
+          "resumen": "ejecutado en 6 escenarios que terminan en HALT sin error: MAIN (214), C6-23 (214), C6-23s (214), C6-bloque-silencioso (214) y 2 más; 1261 instrucciones en el módulo"
+        },
+        "N5": {
+          "estado": "OK",
+          "resumen": "validado contra el contrato del módulo, no contra una salida de la cátedra"
+        }
+      }
+    },
+    {
+      "id": "g18_booth",
+      "archivo": "lib/g18_booth.asm",
+      "sha256": "ce69a4d7e08e5b9f0299321b9fb3b026eafa5454854abc7e6901e74cbc71ed40",
+      "clasificacion": "T2",
+      "clasificacion_fuente": "Auditoría LC-3 Etapa 2, \"Matriz de compatibilidad por módulo\" (págs. 14-17); estimación estática para la ISA nativa por bytes",
+      "raiz_independiente": false,
+      "rol": "biblioteca",
+      "adaptacion": null,
+      "motivo_sin_adaptacion": "La \"regla fija de pila\" se reduce en el modo LC-3 a la convención del runner: R6 inicial = xFE00 (lc3.simulator.runner.DEFAULT_STACK_POINTER). El archivo no se modifica; se comprueba que R6 vuelve a su valor.",
+      "observaciones": [],
+      "derivado": {
+        "dependencias": [],
+        "externos_requeridos": [],
+        "simbolos_publicos": [
+          "MULT_BOOTH"
+        ],
+        "palabras": 115,
+        "orig": null,
+        "instrucciones": 104
+      },
+      "estado": {
+        "N1": {
+          "estado": "OK",
+          "resumen": "117 líneas con contenido, 104 instrucciones, 0 .EXTERNAL, .END presente"
+        },
+        "N2": {
+          "estado": "OK",
+          "resumen": "módulo objeto de 115 palabras (sin .ORIG (reubicable)), 24 etiquetas, 0 externos, 0 relocalizaciones locales"
+        },
+        "N3": {
+          "estado": "OK",
+          "resumen": "raíz en x3000-x3072 (115 palabras, 1 módulos), 0 referencias externas propias resueltas, 0 relocalizaciones aplicadas, sin solapamientos; 37 módulos del benchmark no hacen falta"
+        },
+        "N4": {
+          "estado": "OK",
+          "resumen": "ejecutado en 10 escenarios que terminan en HALT sin error: MAIN (5714), C6-15 (5714), C6-15s (5714), C6-bloque-silencioso (5714) y 6 más; 56193 instrucciones en el módulo"
+        },
+        "N5": {
+          "estado": "OK",
+          "resumen": "validado contra el contrato del módulo, no contra una salida de la cátedra"
+        }
+      }
+    },
+    {
+      "id": "g19_cordic_multiplicacion",
+      "archivo": "lib/g19_cordic_multiplicacion.asm",
+      "sha256": "67a09d4a966d09501fa043050a8284e52db3ffa2a18a24af6dd80d5532530a23",
+      "clasificacion": "T1 con revisión",
+      "clasificacion_fuente": "Auditoría LC-3 Etapa 2, \"Matriz de compatibilidad por módulo\" (págs. 14-17); estimación estática para la ISA nativa por bytes",
+      "raiz_independiente": true,
+      "rol": "biblioteca y raíz independiente",
+      "adaptacion": null,
+      "motivo_sin_adaptacion": "En el modo LC-3 (memoria por palabras) el archivo se ensambla y ejecuta tal cual: la clasificación T1 describía la traducción a la ISA nativa por bytes.",
+      "observaciones": [
+        "Trae .ORIG x3000 y un programa de prueba propio: se valida además como raíz independiente (casos R-*). Como dependencia del menú el linker ignora su .ORIG con una advertencia."
+      ],
+      "derivado": {
+        "dependencias": [],
+        "externos_requeridos": [],
+        "simbolos_publicos": [
+          "CORDIC_MUL"
+        ],
+        "palabras": 670,
+        "orig": "x3000",
+        "instrucciones": 396
+      },
+      "estado": {
+        "N1": {
+          "estado": "OK",
+          "resumen": "548 líneas con contenido, 396 instrucciones, 0 .EXTERNAL, .END presente"
+        },
+        "N2": {
+          "estado": "OK",
+          "resumen": "módulo objeto de 670 palabras (.ORIG x3000), 132 etiquetas, 0 externos, 0 relocalizaciones locales"
+        },
+        "N3": {
+          "estado": "OK",
+          "resumen": "raíz en x3000-x329D (670 palabras, 1 módulos), 0 referencias externas propias resueltas, 0 relocalizaciones aplicadas, sin solapamientos; 37 módulos del benchmark no hacen falta"
+        },
+        "N4": {
+          "estado": "OK",
+          "resumen": "ejecutado en 9 escenarios que terminan en HALT sin error: MAIN (5107), C6-13 (5107), C6-13s (5107), C6-bloque-silencioso (5107) y 5 más; 32492 instrucciones en el módulo"
+        },
+        "N5": {
+          "estado": "OK",
+          "resumen": "validado contra el contrato del módulo, no contra una salida de la cátedra"
+        }
+      }
+    },
+    {
+      "id": "g1_cordic_division",
+      "archivo": "lib/g1_cordic_division.asm",
+      "sha256": "c8b030135c9e1a7de662bf7ecef1746b5ebf6fb458c6dba79307d7df15fad5c3",
+      "clasificacion": "T1",
+      "clasificacion_fuente": "Auditoría LC-3 Etapa 2, \"Matriz de compatibilidad por módulo\" (págs. 14-17); estimación estática para la ISA nativa por bytes",
+      "raiz_independiente": false,
+      "rol": "biblioteca",
+      "adaptacion": null,
+      "motivo_sin_adaptacion": "En el modo LC-3 (memoria por palabras) el archivo se ensambla y ejecuta tal cual: la clasificación T1 describía la traducción a la ISA nativa por bytes.",
+      "observaciones": [],
+      "derivado": {
+        "dependencias": [],
+        "externos_requeridos": [],
+        "simbolos_publicos": [
+          "CORDIC_DIV"
+        ],
+        "palabras": 36,
+        "orig": null,
+        "instrucciones": 33
+      },
+      "estado": {
+        "N1": {
+          "estado": "OK",
+          "resumen": "38 líneas con contenido, 33 instrucciones, 0 .EXTERNAL, .END presente"
+        },
+        "N2": {
+          "estado": "OK",
+          "resumen": "módulo objeto de 36 palabras (sin .ORIG (reubicable)), 9 etiquetas, 0 externos, 0 relocalizaciones locales"
+        },
+        "N3": {
+          "estado": "OK",
+          "resumen": "raíz en x3000-x3023 (36 palabras, 1 módulos), 0 referencias externas propias resueltas, 0 relocalizaciones aplicadas, sin solapamientos; 37 módulos del benchmark no hacen falta"
+        },
+        "N4": {
+          "estado": "OK",
+          "resumen": "ejecutado en 6 escenarios que terminan en HALT sin error: MAIN (143), C6-18 (143), C6-18s (143), C6-bloque-silencioso (143) y 2 más; 850 instrucciones en el módulo"
+        },
+        "N5": {
+          "estado": "OK",
+          "resumen": "validado contra el contrato del módulo, no contra una salida de la cátedra"
+        }
+      }
+    },
+    {
+      "id": "g20_Cordic_reduccion_de_argumento",
+      "archivo": "lib/g20_Cordic_reduccion_de_argumento.asm",
+      "sha256": "f55245f9bdcd2c5d9427662a59c307364758f3d9af702f571f2ef76e7e99f3c3",
+      "clasificacion": "T1",
+      "clasificacion_fuente": "Auditoría LC-3 Etapa 2, \"Matriz de compatibilidad por módulo\" (págs. 14-17); estimación estática para la ISA nativa por bytes",
+      "raiz_independiente": false,
+      "rol": "biblioteca",
+      "adaptacion": null,
+      "motivo_sin_adaptacion": "En el modo LC-3 (memoria por palabras) el archivo se ensambla y ejecuta tal cual: la clasificación T1 describía la traducción a la ISA nativa por bytes.",
+      "observaciones": [],
+      "derivado": {
+        "dependencias": [],
+        "externos_requeridos": [],
+        "simbolos_publicos": [
+          "Reduccion_Argumento"
+        ],
+        "palabras": 32,
+        "orig": null,
+        "instrucciones": 24
+      },
+      "estado": {
+        "N1": {
+          "estado": "OK",
+          "resumen": "37 líneas con contenido, 24 instrucciones, 0 .EXTERNAL, .END presente"
+        },
+        "N2": {
+          "estado": "OK",
+          "resumen": "módulo objeto de 32 palabras (sin .ORIG (reubicable)), 12 etiquetas, 0 externos, 0 relocalizaciones locales"
+        },
+        "N3": {
+          "estado": "OK",
+          "resumen": "raíz en x3000-x301F (32 palabras, 1 módulos), 0 referencias externas propias resueltas, 0 relocalizaciones aplicadas, sin solapamientos; 37 módulos del benchmark no hacen falta"
+        },
+        "N4": {
+          "estado": "OK",
+          "resumen": "ejecutado en 5 escenarios que terminan en HALT sin error: MAIN (22), C6-01 (22), C6-01s (22), C6-bloque-silencioso (22) y 1 más; 118 instrucciones en el módulo"
+        },
+        "N5": {
+          "estado": "OK",
+          "resumen": "validado contra el contrato del módulo, no contra una salida de la cátedra"
+        }
+      }
+    },
+    {
+      "id": "g21_senotaylor_subrutina",
+      "archivo": "lib/g21_senotaylor_subrutina.asm",
+      "sha256": "08fdf33e519cd1046ad1b0db465591934c15b28e72b03e82d5d7366f0e6af156",
+      "clasificacion": "T1 con revisión",
+      "clasificacion_fuente": "Auditoría LC-3 Etapa 2, \"Matriz de compatibilidad por módulo\" (págs. 14-17); estimación estática para la ISA nativa por bytes",
+      "raiz_independiente": true,
+      "rol": "biblioteca y raíz independiente",
+      "adaptacion": null,
+      "motivo_sin_adaptacion": "En el modo LC-3 (memoria por palabras) el archivo se ensambla y ejecuta tal cual: la clasificación T1 describía la traducción a la ISA nativa por bytes.",
+      "observaciones": [
+        "Trae .ORIG x3000 y un programa de prueba propio: se valida además como raíz independiente (casos R-*). Como dependencia del menú el linker ignora su .ORIG con una advertencia.",
+        "Sin contrato de precisión escrito; el menú duda de la unidad de entrada (grados * 0.1)."
+      ],
+      "derivado": {
+        "dependencias": [],
+        "externos_requeridos": [],
+        "simbolos_publicos": [
+          "CALCULAR_SENO"
+        ],
+        "palabras": 377,
+        "orig": "x3000",
+        "instrucciones": 342
+      },
+      "estado": {
+        "N1": {
+          "estado": "OK",
+          "resumen": "433 líneas con contenido, 342 instrucciones, 0 .EXTERNAL, .END presente"
+        },
+        "N2": {
+          "estado": "OK",
+          "resumen": "módulo objeto de 377 palabras (.ORIG x3000), 89 etiquetas, 0 externos, 0 relocalizaciones locales"
+        },
+        "N3": {
+          "estado": "OK",
+          "resumen": "raíz en x3000-x3178 (377 palabras, 1 módulos), 0 referencias externas propias resueltas, 0 relocalizaciones aplicadas, sin solapamientos; 37 módulos del benchmark no hacen falta"
+        },
+        "N4": {
+          "estado": "OK",
+          "resumen": "ejecutado en 7 escenarios que terminan en HALT sin error: MAIN (221428), C6-02 (221428), C6-02s (221428), C6-bloque-silencioso (221428) y 3 más; 1876415 instrucciones en el módulo"
+        },
+        "N5": {
+          "estado": "BLOQUEADO",
+          "resumen": "falta referencia o contrato -> CALCULAR_SENO: sin encabezado de contrato; el menú duda de la unidad (\"grados * 0.1 ?\", lib/g27_main_menu_PROGRESO.asm:925); falta unidad confirmada y precisión"
+        }
+      }
+    },
+    {
+      "id": "g22_Tabla_SIN_y_COS",
+      "archivo": "lib/g22_Tabla_SIN_y_COS.asm",
+      "sha256": "06c1059d40cf6209658edee27b597b87c2e738ae033f5e4eb62fdea67df0f544",
+      "clasificacion": "T3",
+      "clasificacion_fuente": "Auditoría LC-3 Etapa 2, \"Matriz de compatibilidad por módulo\" (págs. 14-17); estimación estática para la ISA nativa por bytes",
+      "raiz_independiente": false,
+      "rol": "biblioteca",
+      "adaptacion": null,
+      "motivo_sin_adaptacion": "Los punteros, tablas, cadenas y offsets que exigían portado asistido hacia la ISA por bytes ya están en las unidades de LC-3 (palabras): el original se ejecuta sin cambios y sus recorridos se ejercitan en C5/C6.",
+      "observaciones": [],
+      "derivado": {
+        "dependencias": [],
+        "externos_requeridos": [],
+        "simbolos_publicos": [
+          "COSENO_TABLA",
+          "SENO_TABLA"
+        ],
+        "palabras": 515,
+        "orig": null,
+        "instrucciones": 298
+      },
+      "estado": {
+        "N1": {
+          "estado": "OK",
+          "resumen": "565 líneas con contenido, 298 instrucciones, 0 .EXTERNAL, .END presente"
+        },
+        "N2": {
+          "estado": "OK",
+          "resumen": "módulo objeto de 515 palabras (sin .ORIG (reubicable)), 54 etiquetas, 0 externos, 0 relocalizaciones locales"
+        },
+        "N3": {
+          "estado": "OK",
+          "resumen": "raíz en x3000-x3202 (515 palabras, 1 módulos), 0 referencias externas propias resueltas, 0 relocalizaciones aplicadas, sin solapamientos; 37 módulos del benchmark no hacen falta"
+        },
+        "N4": {
+          "estado": "OK",
+          "resumen": "ejecutado en 9 escenarios que terminan en HALT sin error: MAIN (668), C6-03 (331), C6-03s (331), C6-05 (337) y 5 más; 3673 instrucciones en el módulo"
+        },
+        "N5": {
+          "estado": "BLOQUEADO",
+          "resumen": "falta referencia o contrato -> COSENO_TABLA: solo formato (Q3.12 -> Q1.14) y preservación; falta la precisión de la tabla | SENO_TABLA: solo formato (Q3.12 -> Q1.14) y preservación; falta la precisión de la tabla"
+        }
+      },
+      "sitios_auditados": [
+        {
+          "lineas": [
+            281,
+            282,
+            283,
+            284,
+            285,
+            286,
+            287
+          ],
+          "descripcion": "índice con ADD R4,R4,R4 + LEA + ADD R5,R5,R4 (auditoría: líneas 281-287)"
+        }
+      ]
+    },
+    {
+      "id": "g23_modulo_sqrt_nr",
+      "archivo": "lib/g23_modulo_sqrt_nr.asm",
+      "sha256": "89d2cdc2e4b86af264a801a6803426b135a0e4e101758ae27adc3a960c61fc42",
+      "clasificacion": "T2",
+      "clasificacion_fuente": "Auditoría LC-3 Etapa 2, \"Matriz de compatibilidad por módulo\" (págs. 14-17); estimación estática para la ISA nativa por bytes",
+      "raiz_independiente": false,
+      "rol": "biblioteca",
+      "adaptacion": null,
+      "motivo_sin_adaptacion": "La \"regla fija de pila\" se reduce en el modo LC-3 a la convención del runner: R6 inicial = xFE00 (lc3.simulator.runner.DEFAULT_STACK_POINTER). El archivo no se modifica; se comprueba que R6 vuelve a su valor.",
+      "observaciones": [],
+      "derivado": {
+        "dependencias": [],
+        "externos_requeridos": [],
+        "simbolos_publicos": [
+          "SQRT_NR"
+        ],
+        "palabras": 58,
+        "orig": null,
+        "instrucciones": 57
+      },
+      "estado": {
+        "N1": {
+          "estado": "OK",
+          "resumen": "59 líneas con contenido, 57 instrucciones, 0 .EXTERNAL, .END presente"
+        },
+        "N2": {
+          "estado": "OK",
+          "resumen": "módulo objeto de 58 palabras (sin .ORIG (reubicable)), 11 etiquetas, 0 externos, 0 relocalizaciones locales"
+        },
+        "N3": {
+          "estado": "OK",
+          "resumen": "raíz en x3000-x3039 (58 palabras, 1 módulos), 0 referencias externas propias resueltas, 0 relocalizaciones aplicadas, sin solapamientos; 37 módulos del benchmark no hacen falta"
+        },
+        "N4": {
+          "estado": "OK",
+          "resumen": "ejecutado en 10 escenarios que terminan en HALT sin error: MAIN (300), C6-08 (300), C6-08s (300), C6-bloque-silencioso (300) y 6 más; 2674 instrucciones en el módulo"
+        },
+        "N5": {
+          "estado": "OK",
+          "resumen": "validado contra el contrato del módulo, no contra una salida de la cátedra"
+        }
+      }
+    },
+    {
+      "id": "g24_conversor_lc3_max",
+      "archivo": "lib/g24_conversor_lc3_max.asm",
+      "sha256": "44046664970aabc78fa1d8f3ba9907c21a645917f67edfd3aba64ff99847b865",
+      "clasificacion": "T1",
+      "clasificacion_fuente": "Auditoría LC-3 Etapa 2, \"Matriz de compatibilidad por módulo\" (págs. 14-17); estimación estática para la ISA nativa por bytes",
+      "raiz_independiente": false,
+      "rol": "biblioteca",
+      "adaptacion": null,
+      "motivo_sin_adaptacion": "En el modo LC-3 (memoria por palabras) el archivo se ensambla y ejecuta tal cual: la clasificación T1 describía la traducción a la ISA nativa por bytes.",
+      "observaciones": [],
+      "derivado": {
+        "dependencias": [],
+        "externos_requeridos": [],
+        "simbolos_publicos": [
+          "SUB_BASE_BIN",
+          "SUB_BASE_HEX"
+        ],
+        "palabras": 105,
+        "orig": null,
+        "instrucciones": 69
+      },
+      "estado": {
+        "N1": {
+          "estado": "OK",
+          "resumen": "94 líneas con contenido, 69 instrucciones, 0 .EXTERNAL, .END presente"
+        },
+        "N2": {
+          "estado": "OK",
+          "resumen": "módulo objeto de 105 palabras (sin .ORIG (reubicable)), 24 etiquetas, 0 externos, 0 relocalizaciones locales"
+        },
+        "N3": {
+          "estado": "OK",
+          "resumen": "raíz en x3000-x3068 (105 palabras, 1 módulos), 0 referencias externas propias resueltas, 0 relocalizaciones aplicadas, sin solapamientos; 37 módulos del benchmark no hacen falta"
+        },
+        "N4": {
+          "estado": "OK",
+          "resumen": "ejecutado en 10 escenarios que terminan en HALT sin error: MAIN (307), C6-06 (175), C6-06s (175), C6-07 (132) y 6 más; 1865 instrucciones en el módulo"
+        },
+        "N5": {
+          "estado": "OK",
+          "resumen": "validado contra el contrato del módulo, no contra una salida de la cátedra"
+        }
+      }
+    },
+    {
+      "id": "g27_circlsh",
+      "archivo": "lib/g27_circlsh.asm",
+      "sha256": "62c11f1df3c1728a011687cc9cdf1690ea68b9248d8c3705ca82a055a2544c8a",
+      "clasificacion": "T1",
+      "clasificacion_fuente": "Auditoría LC-3 Etapa 2, \"Matriz de compatibilidad por módulo\" (págs. 14-17); estimación estática para la ISA nativa por bytes",
+      "raiz_independiente": false,
+      "rol": "biblioteca",
+      "adaptacion": null,
+      "motivo_sin_adaptacion": "En el modo LC-3 (memoria por palabras) el archivo se ensambla y ejecuta tal cual: la clasificación T1 describía la traducción a la ISA nativa por bytes.",
+      "observaciones": [],
+      "derivado": {
+        "dependencias": [],
+        "externos_requeridos": [],
+        "simbolos_publicos": [
+          "CIRCLSH"
+        ],
+        "palabras": 21,
+        "orig": null,
+        "instrucciones": 19
+      },
+      "estado": {
+        "N1": {
+          "estado": "OK",
+          "resumen": "27 líneas con contenido, 19 instrucciones, 0 .EXTERNAL, .END presente"
+        },
+        "N2": {
+          "estado": "OK",
+          "resumen": "módulo objeto de 21 palabras (sin .ORIG (reubicable)), 7 etiquetas, 0 externos, 0 relocalizaciones locales"
+        },
+        "N3": {
+          "estado": "OK",
+          "resumen": "raíz en x3000-x3014 (21 palabras, 1 módulos), 0 referencias externas propias resueltas, 0 relocalizaciones aplicadas, sin solapamientos; 37 módulos del benchmark no hacen falta"
+        },
+        "N4": {
+          "estado": "OK",
+          "resumen": "ejecutado en 33 escenarios que terminan en HALT sin error: MAIN (6390), C6-01 (241), C6-02 (116), C6-03 (183) y 29 más; 15934 instrucciones en el módulo"
+        },
+        "N5": {
+          "estado": "OK",
+          "resumen": "validado contra el contrato del módulo, no contra una salida de la cátedra"
+        }
+      }
+    },
+    {
+      "id": "g27_from_qm_n",
+      "archivo": "lib/g27_from_qm_n.asm",
+      "sha256": "6e5bdb0195ef4730b124ef3b7dc95bf8b51353f0e866a0da2c9b707781de6943",
+      "clasificacion": "T1",
+      "clasificacion_fuente": "Auditoría LC-3 Etapa 2, \"Matriz de compatibilidad por módulo\" (págs. 14-17); estimación estática para la ISA nativa por bytes",
+      "raiz_independiente": false,
+      "rol": "biblioteca",
+      "adaptacion": null,
+      "motivo_sin_adaptacion": "En el modo LC-3 (memoria por palabras) el archivo se ensambla y ejecuta tal cual: la clasificación T1 describía la traducción a la ISA nativa por bytes.",
+      "observaciones": [],
+      "derivado": {
+        "dependencias": [
+          "g27_circlsh"
+        ],
+        "externos_requeridos": [
+          "CIRCLSH-CIRCLSH"
+        ],
+        "simbolos_publicos": [
+          "FROM_QM_N"
+        ],
+        "palabras": 33,
+        "orig": null,
+        "instrucciones": 27
+      },
+      "estado": {
+        "N1": {
+          "estado": "OK",
+          "resumen": "37 líneas con contenido, 27 instrucciones, 1 .EXTERNAL, .END presente"
+        },
+        "N2": {
+          "estado": "OK",
+          "resumen": "módulo objeto de 33 palabras (sin .ORIG (reubicable)), 8 etiquetas, 1 externos, 0 relocalizaciones locales"
+        },
+        "N3": {
+          "estado": "OK",
+          "resumen": "raíz en x3000-x3035 (54 palabras, 2 módulos), 1 referencias externas propias resueltas, 1 relocalizaciones aplicadas, sin solapamientos; 36 módulos del benchmark no hacen falta"
+        },
+        "N4": {
+          "estado": "OK",
+          "resumen": "ejecutado en 26 escenarios que terminan en HALT sin error: MAIN (996), C6-01 (53), C6-02 (26), C6-03 (52) y 22 más; 2333 instrucciones en el módulo"
+        },
+        "N5": {
+          "estado": "OK",
+          "resumen": "validado contra el contrato del módulo, no contra una salida de la cátedra"
+        }
+      }
+    },
+    {
+      "id": "g27_fromdec",
+      "archivo": "lib/g27_fromdec.asm",
+      "sha256": "dffc3abdddee2685032cf67f86631cb489ab7662edb3e00369afff12a5c555eb",
+      "clasificacion": "T3",
+      "clasificacion_fuente": "Auditoría LC-3 Etapa 2, \"Matriz de compatibilidad por módulo\" (págs. 14-17); estimación estática para la ISA nativa por bytes",
+      "raiz_independiente": false,
+      "rol": "biblioteca",
+      "adaptacion": null,
+      "motivo_sin_adaptacion": "Los punteros, tablas, cadenas y offsets que exigían portado asistido hacia la ISA por bytes ya están en las unidades de LC-3 (palabras): el original se ejecuta sin cambios y sus recorridos se ejercitan en C5/C6.",
+      "observaciones": [],
+      "derivado": {
+        "dependencias": [
+          "g27_sumover"
+        ],
+        "externos_requeridos": [
+          "SUMOVER-SUMOVER"
+        ],
+        "simbolos_publicos": [
+          "FROMDEC"
+        ],
+        "palabras": 241,
+        "orig": null,
+        "instrucciones": 216
+      },
+      "estado": {
+        "N1": {
+          "estado": "OK",
+          "resumen": "266 líneas con contenido, 216 instrucciones, 1 .EXTERNAL, .END presente"
+        },
+        "N2": {
+          "estado": "OK",
+          "resumen": "módulo objeto de 241 palabras (sin .ORIG (reubicable)), 48 etiquetas, 1 externos, 0 relocalizaciones locales"
+        },
+        "N3": {
+          "estado": "OK",
+          "resumen": "raíz en x3000-x3117 (280 palabras, 2 módulos), 1 referencias externas propias resueltas, 1 relocalizaciones aplicadas, sin solapamientos; 36 módulos del benchmark no hacen falta"
+        },
+        "N4": {
+          "estado": "OK",
+          "resumen": "ejecutado en 7 escenarios que terminan en HALT sin error: I-menu-2 (188), I-menu-3 (1058), C5-fromdec-1 (1091), C5-fromdec-2 (1063) y 3 más; 4646 instrucciones en el módulo"
+        },
+        "N5": {
+          "estado": "OK",
+          "resumen": "validado contra el contrato del módulo, no contra una salida de la cátedra"
+        }
+      }
+    },
+    {
+      "id": "g27_fromhex",
+      "archivo": "lib/g27_fromhex.asm",
+      "sha256": "cc4863deebe84e892118920235eb7c9caf40ffaf248b41fb245d44e2631e6a24",
+      "clasificacion": "T3",
+      "clasificacion_fuente": "Auditoría LC-3 Etapa 2, \"Matriz de compatibilidad por módulo\" (págs. 14-17); estimación estática para la ISA nativa por bytes",
+      "raiz_independiente": false,
+      "rol": "biblioteca",
+      "adaptacion": null,
+      "motivo_sin_adaptacion": "Los punteros, tablas, cadenas y offsets que exigían portado asistido hacia la ISA por bytes ya están en las unidades de LC-3 (palabras): el original se ejecuta sin cambios y sus recorridos se ejercitan en C5/C6.",
+      "observaciones": [],
+      "derivado": {
+        "dependencias": [],
+        "externos_requeridos": [],
+        "simbolos_publicos": [
+          "FROMHEX"
+        ],
+        "palabras": 79,
+        "orig": null,
+        "instrucciones": 68
+      },
+      "estado": {
+        "N1": {
+          "estado": "OK",
+          "resumen": "88 líneas con contenido, 68 instrucciones, 0 .EXTERNAL, .END presente"
+        },
+        "N2": {
+          "estado": "OK",
+          "resumen": "módulo objeto de 79 palabras (sin .ORIG (reubicable)), 19 etiquetas, 0 externos, 0 relocalizaciones locales"
+        },
+        "N3": {
+          "estado": "OK",
+          "resumen": "raíz en x3000-x304E (79 palabras, 1 módulos), 0 referencias externas propias resueltas, 0 relocalizaciones aplicadas, sin solapamientos; 37 módulos del benchmark no hacen falta"
+        },
+        "N4": {
+          "estado": "OK",
+          "resumen": "ejecutado en 7 escenarios que terminan en HALT sin error: I-menu-1 (57), I-menu-2 (114), I-menu-3 (114), C5-fromhex-1 (80) y 3 más; 650 instrucciones en el módulo"
+        },
+        "N5": {
+          "estado": "OK",
+          "resumen": "validado contra el contrato del módulo, no contra una salida de la cátedra"
+        }
+      },
+      "sitios_auditados": [
+        {
+          "lineas": [
+            80
+          ],
+          "descripcion": "avance del puntero de la cadena (auditoría: línea 80)"
+        }
+      ]
+    },
+    {
+      "id": "g27_getcfiltered",
+      "archivo": "lib/g27_getcfiltered.asm",
+      "sha256": "0e597da99aca9f5a2b642e7f52878b19a03cfa241712e2d57254769052165e24",
+      "clasificacion": "T3",
+      "clasificacion_fuente": "Auditoría LC-3 Etapa 2, \"Matriz de compatibilidad por módulo\" (págs. 14-17); estimación estática para la ISA nativa por bytes",
+      "raiz_independiente": false,
+      "rol": "biblioteca",
+      "adaptacion": null,
+      "motivo_sin_adaptacion": "Los punteros, tablas, cadenas y offsets que exigían portado asistido hacia la ISA por bytes ya están en las unidades de LC-3 (palabras): el original se ejecuta sin cambios y sus recorridos se ejercitan en C5/C6.",
+      "observaciones": [],
+      "derivado": {
+        "dependencias": [],
+        "externos_requeridos": [],
+        "simbolos_publicos": [
+          "GETCFILTERED"
+        ],
+        "palabras": 32,
+        "orig": null,
+        "instrucciones": 27
+      },
+      "estado": {
+        "N1": {
+          "estado": "OK",
+          "resumen": "38 líneas con contenido, 27 instrucciones, 0 .EXTERNAL, .END presente"
+        },
+        "N2": {
+          "estado": "OK",
+          "resumen": "módulo objeto de 32 palabras (sin .ORIG (reubicable)), 10 etiquetas, 0 externos, 0 relocalizaciones locales"
+        },
+        "N3": {
+          "estado": "OK",
+          "resumen": "raíz en x3000-x301F (32 palabras, 1 módulos), 0 referencias externas propias resueltas, 0 relocalizaciones aplicadas, sin solapamientos; 37 módulos del benchmark no hacen falta"
+        },
+        "N4": {
+          "estado": "OK",
+          "resumen": "ejecutado en 5 escenarios que terminan en HALT sin error: I-menu-1 (39), I-menu-2 (78), I-menu-3 (78), C5-getcf-1 (85) y 1 más; 337 instrucciones en el módulo"
+        },
+        "N5": {
+          "estado": "OK",
+          "resumen": "validado contra el contrato del módulo, no contra una salida de la cátedra"
+        }
+      },
+      "sitios_auditados": [
+        {
+          "lineas": [
+            27,
+            30,
+            44
+          ],
+          "descripcion": "recorrido del filtro de a 2 caracteres (auditoría: líneas 27, 30, 44)"
+        }
+      ]
+    },
+    {
+      "id": "g27_getline",
+      "archivo": "lib/g27_getline.asm",
+      "sha256": "90372c253c2c22dd729d8814b1cf4fa5eacd2b206fc50fc4b269fbceb50f9fae",
+      "clasificacion": "T3",
+      "clasificacion_fuente": "Auditoría LC-3 Etapa 2, \"Matriz de compatibilidad por módulo\" (págs. 14-17); estimación estática para la ISA nativa por bytes",
+      "raiz_independiente": false,
+      "rol": "biblioteca",
+      "adaptacion": null,
+      "motivo_sin_adaptacion": "Los punteros, tablas, cadenas y offsets que exigían portado asistido hacia la ISA por bytes ya están en las unidades de LC-3 (palabras): el original se ejecuta sin cambios y sus recorridos se ejercitan en C5/C6.",
+      "observaciones": [],
+      "derivado": {
+        "dependencias": [],
+        "externos_requeridos": [],
+        "simbolos_publicos": [
+          "GETLINE"
+        ],
+        "palabras": 33,
+        "orig": null,
+        "instrucciones": 28
+      },
+      "estado": {
+        "N1": {
+          "estado": "OK",
+          "resumen": "37 líneas con contenido, 28 instrucciones, 0 .EXTERNAL, .END presente"
+        },
+        "N2": {
+          "estado": "OK",
+          "resumen": "módulo objeto de 33 palabras (sin .ORIG (reubicable)), 8 etiquetas, 0 externos, 0 relocalizaciones locales"
+        },
+        "N3": {
+          "estado": "OK",
+          "resumen": "raíz en x3000-x3020 (33 palabras, 1 módulos), 0 referencias externas propias resueltas, 0 relocalizaciones aplicadas, sin solapamientos; 37 módulos del benchmark no hacen falta"
+        },
+        "N4": {
+          "estado": "OK",
+          "resumen": "ejecutado en 5 escenarios que terminan en HALT sin error: I-menu-2 (80), I-menu-3 (49), C5-getline-1 (58), C5-getval-1 (40) y 1 más; 276 instrucciones en el módulo"
+        },
+        "N5": {
+          "estado": "OK",
+          "resumen": "validado contra el contrato del módulo, no contra una salida de la cátedra"
+        }
+      },
+      "sitios_auditados": [
+        {
+          "lineas": [
+            35,
+            36
+          ],
+          "descripcion": "escritura de una palabra por carácter (auditoría: líneas 35-36)"
+        }
+      ]
+    },
+    {
+      "id": "g27_getval",
+      "archivo": "lib/g27_getval.asm",
+      "sha256": "0ca73a3ba8ffc1bd1625d1570bdcb4be740c2efb1992115c0d6830db806c3fde",
+      "clasificacion": "T1",
+      "clasificacion_fuente": "Auditoría LC-3 Etapa 2, \"Matriz de compatibilidad por módulo\" (págs. 14-17); estimación estática para la ISA nativa por bytes",
+      "raiz_independiente": false,
+      "rol": "biblioteca",
+      "adaptacion": null,
+      "motivo_sin_adaptacion": "En el modo LC-3 (memoria por palabras) el archivo se ensambla y ejecuta tal cual: la clasificación T1 describía la traducción a la ISA nativa por bytes.",
+      "observaciones": [],
+      "derivado": {
+        "dependencias": [
+          "g27_from_qm_n",
+          "g27_fromdec",
+          "g27_getline",
+          "g27_getval_buffer",
+          "g27_to_qm_n",
+          "g27_todec"
+        ],
+        "externos_requeridos": [
+          "FROMDEC-FROMDEC",
+          "GETLINE-GETLINE",
+          "GETVAL_BUFFER-BUFFER",
+          "GETVAL_BUFFER-BUFFER_END",
+          "TODEC-TODEC",
+          "from_qm_n-FROM_QM_N",
+          "to_qm_n-TO_QM_N"
+        ],
+        "simbolos_publicos": [
+          "GETVAL"
+        ],
+        "palabras": 75,
+        "orig": null,
+        "instrucciones": 53
+      },
+      "estado": {
+        "N1": {
+          "estado": "OK",
+          "resumen": "84 líneas con contenido, 53 instrucciones, 7 .EXTERNAL, .END presente"
+        },
+        "N2": {
+          "estado": "OK",
+          "resumen": "módulo objeto de 75 palabras (sin .ORIG (reubicable)), 23 etiquetas, 7 externos, 0 relocalizaciones locales"
+        },
+        "N3": {
+          "estado": "OK",
+          "resumen": "raíz en x3000-x32D9 (730 palabras, 9 módulos), 7 referencias externas propias resueltas, 11 relocalizaciones aplicadas, sin solapamientos; 29 módulos del benchmark no hacen falta"
+        },
+        "N4": {
+          "estado": "OK",
+          "resumen": "ejecutado en 4 escenarios que terminan en HALT sin error: I-menu-2 (76), I-menu-3 (43), C5-getval-1 (38), C5-getval-2 (43); 200 instrucciones en el módulo"
+        },
+        "N5": {
+          "estado": "OK",
+          "resumen": "validado contra el contrato del módulo, no contra una salida de la cátedra"
+        }
+      }
+    },
+    {
+      "id": "g27_getval_buffer",
+      "archivo": "lib/g27_getval_buffer.asm",
+      "sha256": "82fb919cb8bed2e2f55a1238a741237d920d2b76d7b523adfca41ece84ef4fab",
+      "clasificacion": "T1",
+      "clasificacion_fuente": "Auditoría LC-3 Etapa 2, \"Matriz de compatibilidad por módulo\" (págs. 14-17); estimación estática para la ISA nativa por bytes",
+      "raiz_independiente": false,
+      "rol": "datos",
+      "adaptacion": null,
+      "motivo_sin_adaptacion": "En el modo LC-3 (memoria por palabras) el archivo se ensambla y ejecuta tal cual: la clasificación T1 describía la traducción a la ISA nativa por bytes.",
+      "observaciones": [
+        "Solo datos (BUFFER .BLKW #32 y BUFFER_END): N4 y N5 no aplican."
+      ],
+      "derivado": {
+        "dependencias": [],
+        "externos_requeridos": [],
+        "simbolos_publicos": [
+          "BUFFER",
+          "BUFFER_END"
+        ],
+        "palabras": 33,
+        "orig": null,
+        "instrucciones": 0
+      },
+      "estado": {
+        "N1": {
+          "estado": "OK",
+          "resumen": "3 líneas con contenido, 0 instrucciones, 0 .EXTERNAL, .END presente"
+        },
+        "N2": {
+          "estado": "OK",
+          "resumen": "módulo objeto de 33 palabras (sin .ORIG (reubicable)), 2 etiquetas, 0 externos, 0 relocalizaciones locales"
+        },
+        "N3": {
+          "estado": "OK",
+          "resumen": "raíz en x3000-x3020 (33 palabras, 1 módulos), 0 referencias externas propias resueltas, 0 relocalizaciones aplicadas, sin solapamientos; 37 módulos del benchmark no hacen falta"
+        },
+        "N4": {
+          "estado": "NO APLICA",
+          "resumen": "lo usan GETVAL/OUTVAL como buffer: ver N4 de g27_getval y g27_outval"
+        },
+        "N5": {
+          "estado": "NO APLICA",
+          "resumen": "módulo de datos (BUFFER/BUFFER_END): sin comportamiento"
+        }
+      }
+    },
+    {
+      "id": "g27_main_menu_PROGRESO",
+      "archivo": "lib/g27_main_menu_PROGRESO.asm",
+      "sha256": "452939428de265a7d535f782dcc4cee5957bfb3a4c0069e163df2bc7a9865539",
+      "clasificacion": "T3",
+      "clasificacion_fuente": "Auditoría LC-3 Etapa 2, \"Matriz de compatibilidad por módulo\" (págs. 14-17); estimación estática para la ISA nativa por bytes",
+      "raiz_independiente": false,
+      "rol": "biblioteca",
+      "adaptacion": null,
+      "motivo_sin_adaptacion": "Los punteros, tablas, cadenas y offsets que exigían portado asistido hacia la ISA por bytes ya están en las unidades de LC-3 (palabras): el original se ejecuta sin cambios y sus recorridos se ejercitan en C5/C6.",
+      "observaciones": [],
+      "derivado": {
+        "dependencias": [
+          "g10_division_larga",
+          "g11_CORDICLog",
+          "g12_subrutina_grupo_12",
+          "g14_log_borchardt_q8_7",
+          "g15_G15_Q312_Q78",
+          "g18_booth",
+          "g19_cordic_multiplicacion",
+          "g1_cordic_division",
+          "g20_Cordic_reduccion_de_argumento",
+          "g21_senotaylor_subrutina",
+          "g22_Tabla_SIN_y_COS",
+          "g23_modulo_sqrt_nr",
+          "g24_conversor_lc3_max",
+          "g27_from_qm_n",
+          "g27_fromhex",
+          "g27_getcfiltered",
+          "g27_getval",
+          "g27_outval",
+          "g27_pause",
+          "g30_seno_cheb_pade",
+          "g3_MultiplicacionSHIFTandADD",
+          "g4_potencia",
+          "g5_Mul_Sucesiva_POW",
+          "g6_EXP",
+          "g7_mcd",
+          "g7_mcm",
+          "g9_sqrt_nr_dq16"
+        ],
+        "externos_requeridos": [
+          "FROMHEX-FROMHEX",
+          "FROM_QM_N-FROM_QM_N",
+          "GETCFILTERED-GETCFILTERED",
+          "GETVAL-GETVAL",
+          "OUTVAL-OUTVAL",
+          "PAUSE-PAUSE",
+          "g10_division_larga-DIV_LONG",
+          "g11_CORDICLog-CORDIC_LOG_BASE",
+          "g12_subrutina_grupo_12-DIV_NEWTON",
+          "g14_log_borchardt_q8_7-LN_GENERAL_Q8_7",
+          "g15_G15_Q312_Q78-G15_Q312_Q78",
+          "g18_booth-MULT_BOOTH",
+          "g19_cordic_multiplicacion-CORDIC_MUL",
+          "g1_cordic_division-CORDIC_DIV",
+          "g20_Cordic_reduccion_de_argumento-Reduccion_Argumento",
+          "g21_senotaylor_subrutina-CALCULAR_SENO",
+          "g22_Tabla_SIN_y_COS-COSENO_TABLA",
+          "g22_Tabla_SIN_y_COS-SENO_TABLA",
+          "g23_modulo_sqrt_nr-SQRT_NR",
+          "g24_conversor_lc3_max-SUB_BASE_BIN",
+          "g24_conversor_lc3_max-SUB_BASE_HEX",
+          "g30_seno_cheb_pade-SEN_CHEB_PADE",
+          "g3_MultiplicacionSHIFTandADD-MULTIPLICARSHIFTANDADD",
+          "g4_potencia-EXP_RAPIDA",
+          "g5_Mul_Sucesiva_POW-Mul_Sucesiva_POW",
+          "g6_EXP-EXP_Q3_12",
+          "g7_mcd-MCD",
+          "g7_mcm-MCM",
+          "g9_sqrt_nr_dq16-SQRT_NR_DQ16"
+        ],
+        "simbolos_publicos": [
+          "MAIN_MENU"
+        ],
+        "palabras": 2605,
+        "orig": null,
+        "instrucciones": 249
+      },
+      "estado": {
+        "N1": {
+          "estado": "OK",
+          "resumen": "751 líneas con contenido, 249 instrucciones, 29 .EXTERNAL, .END presente"
+        },
+        "N2": {
+          "estado": "OK",
+          "resumen": "módulo objeto de 2605 palabras (sin .ORIG (reubicable)), 254 etiquetas, 29 externos, 260 relocalizaciones locales"
+        },
+        "N3": {
+          "estado": "OK",
+          "resumen": "g19_cordic_multiplicacion: advertencia: se ignora .ORIG x3000 de 'g19_cordic_multiplicacion': módulo dependiente reubicado en x3E79; g21_senotaylor_subrutina: advertencia: se ignora .ORIG x3000 de 'g21_senotaylor_subrutina': módulo dependiente reubicado en x415B"
+        },
+        "N4": {
+          "estado": "OK",
+          "resumen": "ejecutado en 52 escenarios que terminan en HALT sin error: MAIN (2093), C6-01 (125), C6-01s (97), C6-02 (125) y 48 más; 9256 instrucciones en el módulo"
+        },
+        "N5": {
+          "estado": "BLOQUEADO",
+          "resumen": "falta la salida de la cátedra para main_grupo27 (referencias/catedra/MAIN.txt): el formato del texto de la calculadora no está especificado en ningún contrato"
+        }
+      }
+    },
+    {
+      "id": "g27_outval",
+      "archivo": "lib/g27_outval.asm",
+      "sha256": "e8b603f6065f49c0dd6f40e962c7e6da5ef58eb076aa22e1ac9219a0be9b3328",
+      "clasificacion": "T1",
+      "clasificacion_fuente": "Auditoría LC-3 Etapa 2, \"Matriz de compatibilidad por módulo\" (págs. 14-17); estimación estática para la ISA nativa por bytes",
+      "raiz_independiente": false,
+      "rol": "biblioteca",
+      "adaptacion": null,
+      "motivo_sin_adaptacion": "En el modo LC-3 (memoria por palabras) el archivo se ensambla y ejecuta tal cual: la clasificación T1 describía la traducción a la ISA nativa por bytes.",
+      "observaciones": [],
+      "derivado": {
+        "dependencias": [
+          "g27_from_qm_n",
+          "g27_getval_buffer",
+          "g27_todec"
+        ],
+        "externos_requeridos": [
+          "FROM_QM_N-FROM_QM_N",
+          "GETVAL_BUFFER-BUFFER",
+          "TODEC-TODEC"
+        ],
+        "simbolos_publicos": [
+          "OUTVAL"
+        ],
+        "palabras": 40,
+        "orig": null,
+        "instrucciones": 31
+      },
+      "estado": {
+        "N1": {
+          "estado": "OK",
+          "resumen": "47 líneas con contenido, 31 instrucciones, 3 .EXTERNAL, .END presente"
+        },
+        "N2": {
+          "estado": "OK",
+          "resumen": "módulo objeto de 40 palabras (sin .ORIG (reubicable)), 12 etiquetas, 3 externos, 0 relocalizaciones locales"
+        },
+        "N3": {
+          "estado": "OK",
+          "resumen": "raíz en x3000-x3191 (402 palabras, 6 módulos), 3 referencias externas propias resueltas, 5 relocalizaciones aplicadas, sin solapamientos; 32 módulos del benchmark no hacen falta"
+        },
+        "N4": {
+          "estado": "OK",
+          "resumen": "ejecutado en 30 escenarios que terminan en HALT sin error: MAIN (1518), C6-01 (58), C6-02 (55), C6-03 (58) y 26 más; 3369 instrucciones en el módulo"
+        },
+        "N5": {
+          "estado": "OK",
+          "resumen": "validado contra el contrato del módulo, no contra una salida de la cátedra"
+        }
+      }
+    },
+    {
+      "id": "g27_pause",
+      "archivo": "lib/g27_pause.asm",
+      "sha256": "ea26d318a152fcca62000b4bfefb7c70a0c5ebc12c76040aef10a787cd7cd4c1",
+      "clasificacion": "T1",
+      "clasificacion_fuente": "Auditoría LC-3 Etapa 2, \"Matriz de compatibilidad por módulo\" (págs. 14-17); estimación estática para la ISA nativa por bytes",
+      "raiz_independiente": false,
+      "rol": "biblioteca",
+      "adaptacion": null,
+      "motivo_sin_adaptacion": "En el modo LC-3 (memoria por palabras) el archivo se ensambla y ejecuta tal cual: la clasificación T1 describía la traducción a la ISA nativa por bytes.",
+      "observaciones": [],
+      "derivado": {
+        "dependencias": [],
+        "externos_requeridos": [],
+        "simbolos_publicos": [
+          "PAUSE"
+        ],
+        "palabras": 47,
+        "orig": null,
+        "instrucciones": 11
+      },
+      "estado": {
+        "N1": {
+          "estado": "OK",
+          "resumen": "16 líneas con contenido, 11 instrucciones, 0 .EXTERNAL, .END presente"
+        },
+        "N2": {
+          "estado": "OK",
+          "resumen": "módulo objeto de 47 palabras (sin .ORIG (reubicable)), 4 etiquetas, 0 externos, 0 relocalizaciones locales"
+        },
+        "N3": {
+          "estado": "OK",
+          "resumen": "raíz en x3000-x302E (47 palabras, 1 módulos), 0 referencias externas propias resueltas, 0 relocalizaciones aplicadas, sin solapamientos; 37 módulos del benchmark no hacen falta"
+        },
+        "N4": {
+          "estado": "OK",
+          "resumen": "ejecutado en 3 escenarios que terminan en HALT sin error: I-menu-2 (11), I-menu-3 (11), C5-pause-1 (11); 33 instrucciones en el módulo"
+        },
+        "N5": {
+          "estado": "OK",
+          "resumen": "validado contra el contrato del módulo, no contra una salida de la cátedra"
+        }
+      }
+    },
+    {
+      "id": "g27_sumover",
+      "archivo": "lib/g27_sumover.asm",
+      "sha256": "5b37a3c55748ef1a80e3a55b9146483abb9984075a24a0bccf05ef183592f956",
+      "clasificacion": "T1",
+      "clasificacion_fuente": "Auditoría LC-3 Etapa 2, \"Matriz de compatibilidad por módulo\" (págs. 14-17); estimación estática para la ISA nativa por bytes",
+      "raiz_independiente": false,
+      "rol": "biblioteca",
+      "adaptacion": null,
+      "motivo_sin_adaptacion": "En el modo LC-3 (memoria por palabras) el archivo se ensambla y ejecuta tal cual: la clasificación T1 describía la traducción a la ISA nativa por bytes.",
+      "observaciones": [],
+      "derivado": {
+        "dependencias": [],
+        "externos_requeridos": [],
+        "simbolos_publicos": [
+          "SUMOVER"
+        ],
+        "palabras": 39,
+        "orig": null,
+        "instrucciones": 34
+      },
+      "estado": {
+        "N1": {
+          "estado": "OK",
+          "resumen": "47 líneas con contenido, 34 instrucciones, 0 .EXTERNAL, .END presente"
+        },
+        "N2": {
+          "estado": "OK",
+          "resumen": "módulo objeto de 39 palabras (sin .ORIG (reubicable)), 12 etiquetas, 0 externos, 0 relocalizaciones locales"
+        },
+        "N3": {
+          "estado": "OK",
+          "resumen": "raíz en x3000-x3026 (39 palabras, 1 módulos), 0 referencias externas propias resueltas, 0 relocalizaciones aplicadas, sin solapamientos; 37 módulos del benchmark no hacen falta"
+        },
+        "N4": {
+          "estado": "OK",
+          "resumen": "ejecutado en 32 escenarios que terminan en HALT sin error: MAIN (49625), C6-01 (2748), C6-02 (2371), C6-03 (3506) y 28 más; 112670 instrucciones en el módulo"
+        },
+        "N5": {
+          "estado": "OK",
+          "resumen": "validado contra el contrato del módulo, no contra una salida de la cátedra"
+        }
+      }
+    },
+    {
+      "id": "g27_to_qm_n",
+      "archivo": "lib/g27_to_qm_n.asm",
+      "sha256": "b4ad455ff70ccaf69435ca4dbd9d57ef885efa548093dbf0e6ae55289df60c46",
+      "clasificacion": "T1",
+      "clasificacion_fuente": "Auditoría LC-3 Etapa 2, \"Matriz de compatibilidad por módulo\" (págs. 14-17); estimación estática para la ISA nativa por bytes",
+      "raiz_independiente": false,
+      "rol": "biblioteca",
+      "adaptacion": null,
+      "motivo_sin_adaptacion": "En el modo LC-3 (memoria por palabras) el archivo se ensambla y ejecuta tal cual: la clasificación T1 describía la traducción a la ISA nativa por bytes.",
+      "observaciones": [],
+      "derivado": {
+        "dependencias": [
+          "g27_circlsh"
+        ],
+        "externos_requeridos": [
+          "CIRCLSH-CIRCLSH"
+        ],
+        "simbolos_publicos": [
+          "TO_QM_N"
+        ],
+        "palabras": 19,
+        "orig": null,
+        "instrucciones": 14
+      },
+      "estado": {
+        "N1": {
+          "estado": "OK",
+          "resumen": "23 líneas con contenido, 14 instrucciones, 1 .EXTERNAL, .END presente"
+        },
+        "N2": {
+          "estado": "OK",
+          "resumen": "módulo objeto de 19 palabras (sin .ORIG (reubicable)), 7 etiquetas, 1 externos, 0 relocalizaciones locales"
+        },
+        "N3": {
+          "estado": "OK",
+          "resumen": "raíz en x3000-x3027 (40 palabras, 2 módulos), 1 referencias externas propias resueltas, 1 relocalizaciones aplicadas, sin solapamientos; 36 módulos del benchmark no hacen falta"
+        },
+        "N4": {
+          "estado": "OK",
+          "resumen": "ejecutado en 5 escenarios que terminan en HALT sin error: I-menu-3 (13), C5-toqmn-1 (13), C5-toqmn-2 (13), C5-toqmn-3 (13) y 1 más; 65 instrucciones en el módulo"
+        },
+        "N5": {
+          "estado": "OK",
+          "resumen": "validado contra el contrato del módulo, no contra una salida de la cátedra"
+        }
+      }
+    },
+    {
+      "id": "g27_todec",
+      "archivo": "lib/g27_todec.asm",
+      "sha256": "05104fca1ee0b4eeafd6c1ff3837f79f667cbe86ed13d8ba5f640f200145760a",
+      "clasificacion": "T3",
+      "clasificacion_fuente": "Auditoría LC-3 Etapa 2, \"Matriz de compatibilidad por módulo\" (págs. 14-17); estimación estática para la ISA nativa por bytes",
+      "raiz_independiente": false,
+      "rol": "biblioteca",
+      "adaptacion": null,
+      "motivo_sin_adaptacion": "Los punteros, tablas, cadenas y offsets que exigían portado asistido hacia la ISA por bytes ya están en las unidades de LC-3 (palabras): el original se ejecuta sin cambios y sus recorridos se ejercitan en C5/C6.",
+      "observaciones": [],
+      "derivado": {
+        "dependencias": [
+          "g27_sumover"
+        ],
+        "externos_requeridos": [
+          "SUMOVER-SUMOVER"
+        ],
+        "simbolos_publicos": [
+          "TODEC"
+        ],
+        "palabras": 236,
+        "orig": null,
+        "instrucciones": 193
+      },
+      "estado": {
+        "N1": {
+          "estado": "OK",
+          "resumen": "262 líneas con contenido, 193 instrucciones, 1 .EXTERNAL, .END presente"
+        },
+        "N2": {
+          "estado": "OK",
+          "resumen": "módulo objeto de 236 palabras (sin .ORIG (reubicable)), 48 etiquetas, 1 externos, 0 relocalizaciones locales"
+        },
+        "N3": {
+          "estado": "OK",
+          "resumen": "raíz en x3000-x3112 (275 palabras, 2 módulos), 1 referencias externas propias resueltas, 1 relocalizaciones aplicadas, sin solapamientos; 36 módulos del benchmark no hacen falta"
+        },
+        "N4": {
+          "estado": "OK",
+          "resumen": "ejecutado en 36 escenarios que terminan en HALT sin error: MAIN (44757), C6-01 (2336), C6-02 (1781), C6-03 (2667) y 32 más; 102447 instrucciones en el módulo"
+        },
+        "N5": {
+          "estado": "OK",
+          "resumen": "validado contra el contrato del módulo, no contra una salida de la cátedra"
+        }
+      }
+    },
+    {
+      "id": "g30_seno_cheb_pade",
+      "archivo": "lib/g30_seno_cheb_pade.asm",
+      "sha256": "c2b7280fcbe718f632acdca71bd72e9d561661170fd861dbf39ce81b93b3d9dd",
+      "clasificacion": "T1",
+      "clasificacion_fuente": "Auditoría LC-3 Etapa 2, \"Matriz de compatibilidad por módulo\" (págs. 14-17); estimación estática para la ISA nativa por bytes",
+      "raiz_independiente": false,
+      "rol": "biblioteca",
+      "adaptacion": null,
+      "motivo_sin_adaptacion": "En el modo LC-3 (memoria por palabras) el archivo se ensambla y ejecuta tal cual: la clasificación T1 describía la traducción a la ISA nativa por bytes.",
+      "observaciones": [],
+      "derivado": {
+        "dependencias": [],
+        "externos_requeridos": [],
+        "simbolos_publicos": [
+          "SEN_CHEB_PADE"
+        ],
+        "palabras": 181,
+        "orig": null,
+        "instrucciones": 156
+      },
+      "estado": {
+        "N1": {
+          "estado": "OK",
+          "resumen": "186 líneas con contenido, 156 instrucciones, 0 .EXTERNAL, .END presente"
+        },
+        "N2": {
+          "estado": "OK",
+          "resumen": "módulo objeto de 181 palabras (sin .ORIG (reubicable)), 49 etiquetas, 0 externos, 0 relocalizaciones locales"
+        },
+        "N3": {
+          "estado": "OK",
+          "resumen": "raíz en x3000-x30B4 (181 palabras, 1 módulos), 0 referencias externas propias resueltas, 0 relocalizaciones aplicadas, sin solapamientos; 37 módulos del benchmark no hacen falta"
+        },
+        "N4": {
+          "estado": "OK",
+          "resumen": "ejecutado en 5 escenarios que terminan en HALT sin error: MAIN (909), C6-04 (909), C6-04s (909), C6-bloque-silencioso (909) y 1 más; 3666 instrucciones en el módulo"
+        },
+        "N5": {
+          "estado": "BLOQUEADO",
+          "resumen": "falta referencia o contrato -> SEN_CHEB_PADE: aproximación minimax sin error máximo documentado"
+        }
+      }
+    },
+    {
+      "id": "g3_MultiplicacionSHIFTandADD",
+      "archivo": "lib/g3_MultiplicacionSHIFTandADD.asm",
+      "sha256": "d1a2e2949868ce91a0953d6c97004a841ba1f4b7db4632f819fde3d0b29c1692",
+      "clasificacion": "T1",
+      "clasificacion_fuente": "Auditoría LC-3 Etapa 2, \"Matriz de compatibilidad por módulo\" (págs. 14-17); estimación estática para la ISA nativa por bytes",
+      "raiz_independiente": false,
+      "rol": "biblioteca",
+      "adaptacion": null,
+      "motivo_sin_adaptacion": "En el modo LC-3 (memoria por palabras) el archivo se ensambla y ejecuta tal cual: la clasificación T1 describía la traducción a la ISA nativa por bytes.",
+      "observaciones": [
+        "Defecto del programa original: acarreo espurio en la suma de 32 bits (ver diferencias_conocidas y docs/LC3_BENCHMARK.md)."
+      ],
+      "derivado": {
+        "dependencias": [],
+        "externos_requeridos": [],
+        "simbolos_publicos": [
+          "MULTIPLICARSHIFTANDADD"
+        ],
+        "palabras": 84,
+        "orig": null,
+        "instrucciones": 77
+      },
+      "estado": {
+        "N1": {
+          "estado": "OK",
+          "resumen": "96 líneas con contenido, 77 instrucciones, 0 .EXTERNAL, .END presente"
+        },
+        "N2": {
+          "estado": "OK",
+          "resumen": "módulo objeto de 84 palabras (sin .ORIG (reubicable)), 18 etiquetas, 0 externos, 0 relocalizaciones locales"
+        },
+        "N3": {
+          "estado": "OK",
+          "resumen": "raíz en x3000-x3053 (84 palabras, 1 módulos), 0 referencias externas propias resueltas, 0 relocalizaciones aplicadas, sin solapamientos; 37 módulos del benchmark no hacen falta"
+        },
+        "N4": {
+          "estado": "OK",
+          "resumen": "ejecutado en 10 escenarios que terminan en HALT sin error: MAIN (331), C6-14 (331), C6-14s (331), C6-bloque-silencioso (331) y 6 más; 3088 instrucciones en el módulo"
+        },
+        "N5": {
+          "estado": "ERROR",
+          "resumen": "C5-g3-1: R0 = xFF9A (-102), esperado xFF9B (-101); C5-g3-2: R0 = x0001 (1), esperado x0000 (0); C6-14: R0 = xFF9A (-102), esperado xFF9B (-101)"
+        }
+      }
+    },
+    {
+      "id": "g4_potencia",
+      "archivo": "lib/g4_potencia.asm",
+      "sha256": "851229beaf7d37c27f97bddf97ad1972db5d36fca6ed60d37982fe49fe04a39b",
+      "clasificacion": "T1",
+      "clasificacion_fuente": "Auditoría LC-3 Etapa 2, \"Matriz de compatibilidad por módulo\" (págs. 14-17); estimación estática para la ISA nativa por bytes",
+      "raiz_independiente": false,
+      "rol": "biblioteca",
+      "adaptacion": null,
+      "motivo_sin_adaptacion": "En el modo LC-3 (memoria por palabras) el archivo se ensambla y ejecuta tal cual: la clasificación T1 describía la traducción a la ISA nativa por bytes.",
+      "observaciones": [],
+      "derivado": {
+        "dependencias": [],
+        "externos_requeridos": [],
+        "simbolos_publicos": [
+          "EXP_RAPIDA"
+        ],
+        "palabras": 67,
+        "orig": null,
+        "instrucciones": 61
+      },
+      "estado": {
+        "N1": {
+          "estado": "OK",
+          "resumen": "79 líneas con contenido, 61 instrucciones, 0 .EXTERNAL, .END presente"
+        },
+        "N2": {
+          "estado": "OK",
+          "resumen": "módulo objeto de 67 palabras (sin .ORIG (reubicable)), 17 etiquetas, 0 externos, 0 relocalizaciones locales"
+        },
+        "N3": {
+          "estado": "OK",
+          "resumen": "raíz en x3000-x3042 (67 palabras, 1 módulos), 0 referencias externas propias resueltas, 0 relocalizaciones aplicadas, sin solapamientos; 37 módulos del benchmark no hacen falta"
+        },
+        "N4": {
+          "estado": "OK",
+          "resumen": "ejecutado en 9 escenarios que terminan en HALT sin error: MAIN (218), C6-12 (218), C6-12s (218), C6-bloque-silencioso (218) y 5 más; 3447 instrucciones en el módulo"
+        },
+        "N5": {
+          "estado": "OK",
+          "resumen": "validado contra el contrato del módulo, no contra una salida de la cátedra"
+        }
+      }
+    },
+    {
+      "id": "g5_Mul_Sucesiva_POW",
+      "archivo": "lib/g5_Mul_Sucesiva_POW.asm",
+      "sha256": "94add9247d306136077806f9a2aa05494c80cfc854690cd4dd876519c6fe4299",
+      "clasificacion": "T2",
+      "clasificacion_fuente": "Auditoría LC-3 Etapa 2, \"Matriz de compatibilidad por módulo\" (págs. 14-17); estimación estática para la ISA nativa por bytes",
+      "raiz_independiente": false,
+      "rol": "biblioteca",
+      "adaptacion": null,
+      "motivo_sin_adaptacion": "La \"regla fija de pila\" se reduce en el modo LC-3 a la convención del runner: R6 inicial = xFE00 (lc3.simulator.runner.DEFAULT_STACK_POINTER). El archivo no se modifica; se comprueba que R6 vuelve a su valor.",
+      "observaciones": [],
+      "derivado": {
+        "dependencias": [],
+        "externos_requeridos": [],
+        "simbolos_publicos": [
+          "Mul_Sucesiva_POW"
+        ],
+        "palabras": 115,
+        "orig": null,
+        "instrucciones": 109
+      },
+      "estado": {
+        "N1": {
+          "estado": "OK",
+          "resumen": "116 líneas con contenido, 109 instrucciones, 0 .EXTERNAL, .END presente"
+        },
+        "N2": {
+          "estado": "OK",
+          "resumen": "módulo objeto de 115 palabras (sin .ORIG (reubicable)), 26 etiquetas, 0 externos, 0 relocalizaciones locales"
+        },
+        "N3": {
+          "estado": "OK",
+          "resumen": "raíz en x3000-x3072 (115 palabras, 1 módulos), 0 referencias externas propias resueltas, 0 relocalizaciones aplicadas, sin solapamientos; 37 módulos del benchmark no hacen falta"
+        },
+        "N4": {
+          "estado": "OK",
+          "resumen": "ejecutado en 12 escenarios que terminan en HALT sin error: MAIN (471), C6-11 (471), C6-11s (471), C6-bloque-silencioso (471) y 8 más; 4081 instrucciones en el módulo"
+        },
+        "N5": {
+          "estado": "OK",
+          "resumen": "validado contra el contrato del módulo, no contra una salida de la cátedra"
+        }
+      }
+    },
+    {
+      "id": "g6_EXP",
+      "archivo": "lib/g6_EXP.asm",
+      "sha256": "7f58e4da37eecf54feea2533335a75c4960f40f3fe04db75d3b69b18d7c3a9bb",
+      "clasificacion": "T3",
+      "clasificacion_fuente": "Auditoría LC-3 Etapa 2, \"Matriz de compatibilidad por módulo\" (págs. 14-17); estimación estática para la ISA nativa por bytes",
+      "raiz_independiente": false,
+      "rol": "biblioteca",
+      "adaptacion": null,
+      "motivo_sin_adaptacion": "Los punteros, tablas, cadenas y offsets que exigían portado asistido hacia la ISA por bytes ya están en las unidades de LC-3 (palabras): el original se ejecuta sin cambios y sus recorridos se ejercitan en C5/C6.",
+      "observaciones": [],
+      "derivado": {
+        "dependencias": [],
+        "externos_requeridos": [],
+        "simbolos_publicos": [
+          "EXP_Q3_12"
+        ],
+        "palabras": 505,
+        "orig": null,
+        "instrucciones": 267
+      },
+      "estado": {
+        "N1": {
+          "estado": "OK",
+          "resumen": "524 líneas con contenido, 267 instrucciones, 0 .EXTERNAL, .END presente"
+        },
+        "N2": {
+          "estado": "OK",
+          "resumen": "módulo objeto de 505 palabras (sin .ORIG (reubicable)), 53 etiquetas, 0 externos, 2 relocalizaciones locales"
+        },
+        "N3": {
+          "estado": "OK",
+          "resumen": "raíz en x3000-x31F8 (505 palabras, 1 módulos), 0 referencias externas propias resueltas, 2 relocalizaciones aplicadas, sin solapamientos; 37 módulos del benchmark no hacen falta"
+        },
+        "N4": {
+          "estado": "OK",
+          "resumen": "ejecutado en 6 escenarios que terminan en HALT sin error: MAIN (4888), C6-10 (4888), C6-10s (4888), C6-bloque-silencioso (4888) y 2 más; 29437 instrucciones en el módulo"
+        },
+        "N5": {
+          "estado": "OK",
+          "resumen": "validado contra el contrato del módulo, no contra una salida de la cátedra"
+        }
+      },
+      "sitios_auditados": [
+        {
+          "lineas": [
+            196
+          ],
+          "descripcion": "tabla con paso -2 sobre TRABAJO (auditoría: \"línea 196\")"
+        }
+      ]
+    },
+    {
+      "id": "g7_mcd",
+      "archivo": "lib/g7_mcd.asm",
+      "sha256": "f3dead5df2a04a691241e37e782c21f61e2978b5a7e069ac36ac99a69a141bca",
+      "clasificacion": "T1",
+      "clasificacion_fuente": "Auditoría LC-3 Etapa 2, \"Matriz de compatibilidad por módulo\" (págs. 14-17); estimación estática para la ISA nativa por bytes",
+      "raiz_independiente": false,
+      "rol": "biblioteca",
+      "adaptacion": null,
+      "motivo_sin_adaptacion": "En el modo LC-3 (memoria por palabras) el archivo se ensambla y ejecuta tal cual: la clasificación T1 describía la traducción a la ISA nativa por bytes.",
+      "observaciones": [],
+      "derivado": {
+        "dependencias": [],
+        "externos_requeridos": [],
+        "simbolos_publicos": [
+          "MCD"
+        ],
+        "palabras": 44,
+        "orig": null,
+        "instrucciones": 41
+      },
+      "estado": {
+        "N1": {
+          "estado": "OK",
+          "resumen": "53 líneas con contenido, 41 instrucciones, 0 .EXTERNAL, .END presente"
+        },
+        "N2": {
+          "estado": "OK",
+          "resumen": "módulo objeto de 44 palabras (sin .ORIG (reubicable)), 11 etiquetas, 0 externos, 0 relocalizaciones locales"
+        },
+        "N3": {
+          "estado": "OK",
+          "resumen": "raíz en x3000-x302B (44 palabras, 1 módulos), 0 referencias externas propias resueltas, 0 relocalizaciones aplicadas, sin solapamientos; 37 módulos del benchmark no hacen falta"
+        },
+        "N4": {
+          "estado": "OK",
+          "resumen": "ejecutado en 11 escenarios que terminan en HALT sin error: MAIN (41), C6-21 (41), C6-21s (41), C6-bloque-silencioso (41) y 7 más; 98653 instrucciones en el módulo"
+        },
+        "N5": {
+          "estado": "OK",
+          "resumen": "validado contra el contrato del módulo, no contra una salida de la cátedra"
+        }
+      }
+    },
+    {
+      "id": "g7_mcm",
+      "archivo": "lib/g7_mcm.asm",
+      "sha256": "fd5d6408e5b31b83f6e01b211e56322b8c6ea2a2fa11c4a157b032ec39ecb2f6",
+      "clasificacion": "T1",
+      "clasificacion_fuente": "Auditoría LC-3 Etapa 2, \"Matriz de compatibilidad por módulo\" (págs. 14-17); estimación estática para la ISA nativa por bytes",
+      "raiz_independiente": false,
+      "rol": "biblioteca",
+      "adaptacion": null,
+      "motivo_sin_adaptacion": "En el modo LC-3 (memoria por palabras) el archivo se ensambla y ejecuta tal cual: la clasificación T1 describía la traducción a la ISA nativa por bytes.",
+      "observaciones": [],
+      "derivado": {
+        "dependencias": [],
+        "externos_requeridos": [],
+        "simbolos_publicos": [
+          "MCM"
+        ],
+        "palabras": 72,
+        "orig": null,
+        "instrucciones": 66
+      },
+      "estado": {
+        "N1": {
+          "estado": "OK",
+          "resumen": "87 líneas con contenido, 66 instrucciones, 0 .EXTERNAL, .END presente"
+        },
+        "N2": {
+          "estado": "OK",
+          "resumen": "módulo objeto de 72 palabras (sin .ORIG (reubicable)), 20 etiquetas, 0 externos, 0 relocalizaciones locales"
+        },
+        "N3": {
+          "estado": "OK",
+          "resumen": "raíz en x3000-x3047 (72 palabras, 1 módulos), 0 referencias externas propias resueltas, 0 relocalizaciones aplicadas, sin solapamientos; 37 módulos del benchmark no hacen falta"
+        },
+        "N4": {
+          "estado": "OK",
+          "resumen": "ejecutado en 9 escenarios que terminan en HALT sin error: MAIN (123), C6-22 (123), C6-22s (123), C6-bloque-silencioso (123) y 5 más; 197408 instrucciones en el módulo"
+        },
+        "N5": {
+          "estado": "OK",
+          "resumen": "validado contra el contrato del módulo, no contra una salida de la cátedra"
+        }
+      }
+    },
+    {
+      "id": "g9_sq9_math_helpers",
+      "archivo": "lib/g9_sq9_math_helpers.asm",
+      "sha256": "c37739a5625994ca9bb70fb494ce9ca0cee83e6e3152e261798c90b1731c5ea1",
+      "clasificacion": "T1",
+      "clasificacion_fuente": "Auditoría LC-3 Etapa 2, \"Matriz de compatibilidad por módulo\" (págs. 14-17); estimación estática para la ISA nativa por bytes",
+      "raiz_independiente": false,
+      "rol": "biblioteca",
+      "adaptacion": null,
+      "motivo_sin_adaptacion": "En el modo LC-3 (memoria por palabras) el archivo se ensambla y ejecuta tal cual: la clasificación T1 describía la traducción a la ISA nativa por bytes.",
+      "observaciones": [],
+      "derivado": {
+        "dependencias": [],
+        "externos_requeridos": [],
+        "simbolos_publicos": [
+          "SQ9_DQ16_TO_Q8",
+          "SQ9_Q8_TO_DQ16",
+          "SQ9_ROTL32"
+        ],
+        "palabras": 55,
+        "orig": null,
+        "instrucciones": 47
+      },
+      "estado": {
+        "N1": {
+          "estado": "OK",
+          "resumen": "65 líneas con contenido, 47 instrucciones, 0 .EXTERNAL, .END presente"
+        },
+        "N2": {
+          "estado": "OK",
+          "resumen": "módulo objeto de 55 palabras (sin .ORIG (reubicable)), 17 etiquetas, 0 externos, 0 relocalizaciones locales"
+        },
+        "N3": {
+          "estado": "OK",
+          "resumen": "raíz en x3000-x3036 (55 palabras, 1 módulos), 0 referencias externas propias resueltas, 0 relocalizaciones aplicadas, sin solapamientos; 37 módulos del benchmark no hacen falta"
+        },
+        "N4": {
+          "estado": "OK",
+          "resumen": "ejecutado en 15 escenarios que terminan en HALT sin error: MAIN (238), C6-09 (238), C6-09s (238), C6-bloque-silencioso (238) y 11 más; 2846 instrucciones en el módulo"
+        },
+        "N5": {
+          "estado": "OK",
+          "resumen": "validado contra el contrato del módulo, no contra una salida de la cátedra"
+        }
+      }
+    },
+    {
+      "id": "g9_sqrt_nr_dq16",
+      "archivo": "lib/g9_sqrt_nr_dq16.asm",
+      "sha256": "a7efb5bf7c9617a2daf881cf4e256e42ca55d679a66bc83fd3d7c5f3f7647546",
+      "clasificacion": "T1",
+      "clasificacion_fuente": "Auditoría LC-3 Etapa 2, \"Matriz de compatibilidad por módulo\" (págs. 14-17); estimación estática para la ISA nativa por bytes",
+      "raiz_independiente": false,
+      "rol": "biblioteca",
+      "adaptacion": null,
+      "motivo_sin_adaptacion": "En el modo LC-3 (memoria por palabras) el archivo se ensambla y ejecuta tal cual: la clasificación T1 describía la traducción a la ISA nativa por bytes.",
+      "observaciones": [],
+      "derivado": {
+        "dependencias": [
+          "g9_sq9_math_helpers",
+          "g9_sqrt_nr_q8"
+        ],
+        "externos_requeridos": [
+          "SQ9_MATH_HELPERS-SQ9_DQ16_TO_Q8",
+          "SQ9_MATH_HELPERS-SQ9_Q8_TO_DQ16",
+          "SQ9_MATH_HELPERS-SQ9_ROTL32",
+          "SQRT_NR_Q8-SQRT_NR_Q8"
+        ],
+        "simbolos_publicos": [
+          "SQRT_NR_DQ16"
+        ],
+        "palabras": 81,
+        "orig": null,
+        "instrucciones": 66
+      },
+      "estado": {
+        "N1": {
+          "estado": "OK",
+          "resumen": "97 líneas con contenido, 66 instrucciones, 4 .EXTERNAL, .END presente"
+        },
+        "N2": {
+          "estado": "OK",
+          "resumen": "módulo objeto de 81 palabras (sin .ORIG (reubicable)), 26 etiquetas, 4 externos, 0 relocalizaciones locales"
+        },
+        "N3": {
+          "estado": "OK",
+          "resumen": "raíz en x3000-x3104 (261 palabras, 3 módulos), 4 referencias externas propias resueltas, 4 relocalizaciones aplicadas, sin solapamientos; 35 módulos del benchmark no hacen falta"
+        },
+        "N4": {
+          "estado": "OK",
+          "resumen": "ejecutado en 7 escenarios que terminan en HALT sin error: MAIN (30), C6-09 (30), C6-09s (30), C6-bloque-silencioso (30) y 3 más; 204 instrucciones en el módulo"
+        },
+        "N5": {
+          "estado": "BLOQUEADO",
+          "resumen": "falta referencia o contrato -> SQRT_NR_DQ16: sin precisión documentada; solo negativos y cero"
+        }
+      }
+    },
+    {
+      "id": "g9_sqrt_nr_q8",
+      "archivo": "lib/g9_sqrt_nr_q8.asm",
+      "sha256": "82e42a353417ad0544891539f9893e9f17d0a7ed2c2dca57c1cb60df710496ed",
+      "clasificacion": "T1",
+      "clasificacion_fuente": "Auditoría LC-3 Etapa 2, \"Matriz de compatibilidad por módulo\" (págs. 14-17); estimación estática para la ISA nativa por bytes",
+      "raiz_independiente": false,
+      "rol": "biblioteca",
+      "adaptacion": null,
+      "motivo_sin_adaptacion": "En el modo LC-3 (memoria por palabras) el archivo se ensambla y ejecuta tal cual: la clasificación T1 describía la traducción a la ISA nativa por bytes.",
+      "observaciones": [],
+      "derivado": {
+        "dependencias": [],
+        "externos_requeridos": [],
+        "simbolos_publicos": [
+          "SQRT_NR_Q8"
+        ],
+        "palabras": 125,
+        "orig": null,
+        "instrucciones": 105
+      },
+      "estado": {
+        "N1": {
+          "estado": "OK",
+          "resumen": "139 líneas con contenido, 105 instrucciones, 0 .EXTERNAL, .END presente"
+        },
+        "N2": {
+          "estado": "OK",
+          "resumen": "módulo objeto de 125 palabras (sin .ORIG (reubicable)), 33 etiquetas, 0 externos, 0 relocalizaciones locales"
+        },
+        "N3": {
+          "estado": "OK",
+          "resumen": "raíz en x3000-x307C (125 palabras, 1 módulos), 0 referencias externas propias resueltas, 0 relocalizaciones aplicadas, sin solapamientos; 37 módulos del benchmark no hacen falta"
+        },
+        "N4": {
+          "estado": "OK",
+          "resumen": "ejecutado en 7 escenarios que terminan en HALT sin error: MAIN (3521), C6-09 (3521), C6-09s (3521), C6-bloque-silencioso (3521) y 3 más; 17704 instrucciones en el módulo"
+        },
+        "N5": {
+          "estado": "BLOQUEADO",
+          "resumen": "falta referencia o contrato -> SQRT_NR_Q8: \"aproximación de sqrt(x)\" sin precisión; solo el rango está documentado"
+        }
+      }
+    }
+  ]
+}

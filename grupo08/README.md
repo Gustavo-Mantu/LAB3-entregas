@@ -14,7 +14,8 @@
 
 <!-- Qué archivo hace qué -->
 
-- `Informe_Lab3.pdf`: Guía de módulos con .EXTERNAL en LC-3 e implementación de formato de punto fijo Qn en el simulador web, en formato PDF.
+- `Informe_Lab3b.pdf`: Guía de módulos con .EXTERNAL en LC-3 e implementación de formato de punto fijo Qn en el simulador web, en formato PDF.
+- `Informe Laboratorio 3.pdf`: Informe final del Laboratorio 3 (a, b, c), con documentación y bitácora del desarrollo de la LC-X.
 
 ## Cómo probarlo
 

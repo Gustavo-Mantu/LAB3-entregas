@@ -1,0 +1,67 @@
+g11_CORDICLog.asm:54                         x14      ADD ptr+entero (desplazamiento)                         | ADD  R5, R5, R4
+g11_CORDICLog.asm:71                         x6       ADD ptr+entero (desplazamiento)                         | ADD  R5, R5, R4
+g11_CORDICLog.asm:86                         x7       ADD ptr+entero (desplazamiento)                         | ADD  R5, R5, R4
+g12_subrutina_grupo_12.asm:99                x1       ADD ptr+entero (desplazamiento)                         | ADD R4, R4, R3
+g18_booth.asm:46                             x1       ADD ptr+entero (desplazamiento)                         | ADD  R6, R6, #-7        ; reservar marco en la pila
+g18_booth.asm:145                            x1       ADD ptr+entero (desplazamiento)                         | ADD  R6, R6, #7         ; R6 vuelve a su valor de entrada
+g19_cordic_multiplicacion.asm:349            x15      ADD ptr+entero (desplazamiento)                         | ADD  R6, R6, #1         ; siguiente peso de la tabla
+g22_Tabla_SIN_y_COS.asm:11                   x1       ADD ptr+entero (desplazamiento)                         | ADD  R6, R6, #-1
+g22_Tabla_SIN_y_COS.asm:15                   x1       ADD ptr+entero (desplazamiento)                         | ADD  R6, R6, #1
+g22_Tabla_SIN_y_COS.asm:19                   x1       ADD ptr+entero (desplazamiento)                         | ADD  R6, R6, #-1
+g22_Tabla_SIN_y_COS.asm:21                   x1       ADD ptr+entero (desplazamiento)                         | ADD  R6, R6, #-1
+g22_Tabla_SIN_y_COS.asm:27                   x1       ADD ptr+entero (desplazamiento)                         | ADD  R6, R6, #1
+g22_Tabla_SIN_y_COS.asm:29                   x1       ADD ptr+entero (desplazamiento)                         | ADD  R6, R6, #1
+g22_Tabla_SIN_y_COS.asm:43                   x2       ADD ptr+entero (desplazamiento)                         | ADD  R6, R6, #-1
+g22_Tabla_SIN_y_COS.asm:45                   x2       ADD ptr+entero (desplazamiento)                         | ADD  R6, R6, #-1
+g22_Tabla_SIN_y_COS.asm:47                   x2       ADD ptr+entero (desplazamiento)                         | ADD  R6, R6, #-1
+g22_Tabla_SIN_y_COS.asm:49                   x2       ADD ptr+entero (desplazamiento)                         | ADD  R6, R6, #-1
+g22_Tabla_SIN_y_COS.asm:51                   x2       ADD ptr+entero (desplazamiento)                         | ADD  R6, R6, #-1
+g22_Tabla_SIN_y_COS.asm:53                   x2       ADD ptr+entero (desplazamiento)                         | ADD  R6, R6, #-1
+g22_Tabla_SIN_y_COS.asm:176                  x2       ADD ptr+entero (desplazamiento)                         | ADD  R6, R6, #1
+g22_Tabla_SIN_y_COS.asm:178                  x2       ADD ptr+entero (desplazamiento)                         | ADD  R6, R6, #1
+g22_Tabla_SIN_y_COS.asm:180                  x2       ADD ptr+entero (desplazamiento)                         | ADD  R6, R6, #1
+g22_Tabla_SIN_y_COS.asm:182                  x2       ADD ptr+entero (desplazamiento)                         | ADD  R6, R6, #1
+g22_Tabla_SIN_y_COS.asm:184                  x2       ADD ptr+entero (desplazamiento)                         | ADD  R6, R6, #1
+g22_Tabla_SIN_y_COS.asm:186                  x2       ADD ptr+entero (desplazamiento)                         | ADD  R6, R6, #1
+g22_Tabla_SIN_y_COS.asm:197                  x4       ADD ptr+entero (desplazamiento)                         | ADD  R6, R6, #-1
+g22_Tabla_SIN_y_COS.asm:199                  x4       ADD ptr+entero (desplazamiento)                         | ADD  R6, R6, #-1
+g22_Tabla_SIN_y_COS.asm:201                  x4       ADD ptr+entero (desplazamiento)                         | ADD  R6, R6, #-1
+g22_Tabla_SIN_y_COS.asm:203                  x4       ADD ptr+entero (desplazamiento)                         | ADD  R6, R6, #-1
+g22_Tabla_SIN_y_COS.asm:205                  x4       ADD ptr+entero (desplazamiento)                         | ADD  R6, R6, #-1
+g22_Tabla_SIN_y_COS.asm:207                  x4       ADD ptr+entero (desplazamiento)                         | ADD  R6, R6, #-1
+g22_Tabla_SIN_y_COS.asm:287                  x4       ADD ptr+entero (desplazamiento)                         | ADD  R5, R5, R4
+g22_Tabla_SIN_y_COS.asm:411                  x4       ADD ptr+entero (desplazamiento)                         | ADD  R6, R6, #1
+g22_Tabla_SIN_y_COS.asm:413                  x4       ADD ptr+entero (desplazamiento)                         | ADD  R6, R6, #1
+g22_Tabla_SIN_y_COS.asm:415                  x4       ADD ptr+entero (desplazamiento)                         | ADD  R6, R6, #1
+g22_Tabla_SIN_y_COS.asm:417                  x4       ADD ptr+entero (desplazamiento)                         | ADD  R6, R6, #1
+g22_Tabla_SIN_y_COS.asm:419                  x4       ADD ptr+entero (desplazamiento)                         | ADD  R6, R6, #1
+g22_Tabla_SIN_y_COS.asm:421                  x4       ADD ptr+entero (desplazamiento)                         | ADD  R6, R6, #1
+g23_modulo_sqrt_nr.asm:33                    x1       ADD ptr+entero (desplazamiento)                         | ADD R6, R6, #-4     ; apila R1-R4 (la pila crece hacia abajo)
+g23_modulo_sqrt_nr.asm:99                    x1       ADD ptr+entero (desplazamiento)                         | ADD R6, R6, #4      ; R6 vuelve a su valor de entrada
+g27_main_menu_PROGRESO.asm:65                x1       ADD ptr+entero (desplazamiento)                         | ADD R0 R0 #1                        ;       cursor_de_op.incr()
+g27_main_menu_PROGRESO.asm:81                x23      ADD ptr+entero (desplazamiento)                         | ADD R1 R1 R0                        ;
+g27_main_menu_PROGRESO.asm:105               x24      ADD ptr+entero (desplazamiento)                         | ADD R1 R1 #1                        ;
+g27_main_menu_PROGRESO.asm:109               x24      ADD ptr+entero (desplazamiento)                         | ADD R5 R5 R0                        ;
+g27_main_menu_PROGRESO.asm:393               x23      ADD ptr+entero (desplazamiento)                         | ADD R0 R0 R1                        ;
+g27_main_menu_PROGRESO.asm:409               x10      ADD ptr+entero (desplazamiento)                         | ADD R0 R0 R1                        ;
+g27_main_menu_PROGRESO.asm:437               x21      ADD ptr+entero (desplazamiento)                         | ADD R0 R0 R1                        ;
+g27_main_menu_PROGRESO.asm:460               x23      ADD ptr+entero (desplazamiento)                         | ADD R4 R4 #4                        ;
+g27_todec.asm:45                             x12      ADD ptr+entero (desplazamiento)                         | ADD R1 R1 #1                        ;
+g27_todec.asm:73                             x54      ADD ptr+entero (desplazamiento)                         | ADD R5 R5 #8                        ;   [R5] expresiones    #(+8 por que comenzamos en 5to digito)
+g27_todec.asm:102                            x69      ADD ptr+entero (desplazamiento)                         | ADD R1 R1 #1                        ;
+g27_todec.asm:107                            x270     ADD ptr+entero (desplazamiento)                         | ADD R5 R5 #2                        ;       expresiones.incr(2)
+g27_todec.asm:121                            x10      ADD ptr+entero (desplazamiento)                         | ADD R1 R1 #1                        ;
+g27_todec.asm:157                            x36      ADD ptr+entero (desplazamiento)                         | ADD R1 R1 #1                        ;
+g27_todec.asm:241                            x268     ADD ptr+entero (desplazamiento)                         | ADD R1 R1 #1                        ;
+g27_todec.asm:256                            x232     ADD ptr+entero (desplazamiento)                         | ADD R5 R5 #2                        ;       expresiones.incr(2)
+g27_todec.asm:267                            x36      ADD ptr+entero (desplazamiento)                         | ADD R1 R1 #1                        ;
+g5_Mul_Sucesiva_POW.asm:27                   x1       ADD ptr+entero (desplazamiento)                         | Mul_Sucesiva_POW ADD R6, R6, #-4         ; apilar R1, R2, R3 y R7
+g5_Mul_Sucesiva_POW.asm:60                   x1       ADD ptr+entero (desplazamiento)                         | ADD R6, R6, #4          ; R6 vuelve a su valor de entrada
+g5_Mul_Sucesiva_POW.asm:88                   x4       ADD ptr+entero (desplazamiento)                         | MULT            ADD R6, R6, #-5         ; apilar R1..R5
+g5_Mul_Sucesiva_POW.asm:180                  x4       ADD ptr+entero (desplazamiento)                         | ADD R6, R6, #5          ; R6 vuelve a su valor de entrada
+g6_EXP.asm:196                               x64      ADD ptr+entero (desplazamiento)                         | ADD R3, R3, #-2    ; Digito anterior en la misma fila.
+g6_EXP.asm:261                               x5       ADD ptr+entero (desplazamiento)                         | ADD R0, R0, #15
+g6_EXP.asm:262                               x5       ADD ptr+entero (desplazamiento)                         | ADD R0, R0, #15
+g6_EXP.asm:263                               x5       ADD ptr+entero (desplazamiento)                         | ADD R0, R0, #4     ; 17 constantes de dos palabras por fila.
+g6_EXP.asm:310                               x7       ADD ptr+entero (desplazamiento)                         | ADD R3, R5, #15
+g6_EXP.asm:346                               x10      ADD ptr+entero (desplazamiento)                         | ADD R3, R3, #-1

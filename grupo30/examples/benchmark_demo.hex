@@ -1,0 +1,14 @@
+; Imagen .hex con etiquetas incrustadas | .ORIG x3000 | 52 bytes
+00 30 ; .ORIG x3000
+0F 70 22 78 15 11 15 12 4E D1 12 12 4E D9 01 24 ; x3000
+25 78                                           ; x3010
+; @SYM x3012 BENCHMARK_DEMO-IMPRIMIR_RESULTADO
+82 E0 30 08 26 78 0A 70 22 78 82 E4 E0 60       ; x3012
+; @SYM x3020 BENCHMARK_DEMO-MSG_HELLO
+54 65 73 74 20 51 31 2E 31 34 3A 20 00 00       ; x3020
+; @SYM x302E BENCHMARK_DEMO-MSG_NL
+0A 00                                           ; x302E
+; @SYM x3030 BENCHMARK_DEMO-VAL_UNO
+00 40                                           ; x3030
+; @SYM x3032 BENCHMARK_DEMO-VAL_MEDIO
+00 20                                           ; x3032

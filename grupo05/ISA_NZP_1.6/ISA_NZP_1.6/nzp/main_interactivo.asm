@@ -1,0 +1,10 @@
+.ORIG x3000
+BR main
+.EXTERNAL g27_MAIN_MENU_PROGRESO-MAIN_MENU
+sub_main_menu .FILL g27_MAIN_MENU_PROGRESO-MAIN_MENU
+main
+    AND R0 R0 #0
+    LD R1 sub_main_menu
+    JSRR R1
+    HALT
+.END
